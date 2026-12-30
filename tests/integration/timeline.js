@@ -222,3 +222,131 @@ test("Real rob order distinguishes 不叫 from the 不抢 recording", async () =
     "decline",
   );
 });
+
+test("DD 14 legal leads × 3 speakers map once, including the multiplier accents", async () => {
+  const { ddCandidates, ddNames } = require("../../src/landlord");
+  const { restore } = require("../../src/p4/table");
+  const { voiceFor, voiceClip } = require("../../src/audio/cast");
+  // Each seed starts from a real deal. Branch only via a verified checkpoint
+  // and choose each lead from the acting seat's own legal candidates.
+  const seeds = [
+    [1, 3, 22],
+    [1, 17, 23],
+    [1, 10, 15],
+  ];
+  const board = (t) => layout("dd", adapt(t.view(), t.config), [], 892, 333);
+  for (const [actor, deals] of seeds.entries()) {
+    const seen = new Set();
+    for (const seed of deals) {
+      const t = table({ game: "dd", seed });
+      for (let i = 0; i <= actor; i++) {
+        const action = { type: "bid", arg: i === actor ? 3 : 0 };
+        if (i) await t.decide(() => ({ action }));
+        else t.submit(t.command(action));
+      }
+      const before = board(t);
+      let options;
+      await t.decide((v) => {
+        options = ddCandidates(v.hand, null, true);
+        return null;
+      });
+      for (const {
+        combo: { type },
+        cards,
+      } of options) {
+        if (seen.has(type)) continue;
+        seen.add(type);
+        const branch = restore(t.checkpoint());
+        const action = { type: "play", arg: cards.map((c) => c.id) };
+        if (actor) await branch.decide(() => ({ action }));
+        else branch.submit(branch.command(action));
+        const steps = plan(before, board(branch), branch.events());
+        assert.equal(steps[0].combo, type);
+        const batch = compile("dd", 0, steps, null, voiceFor);
+        const voices = batch.cues.filter((c) => c.channel === "voice");
+        assert.equal(voices.length, 1);
+        const [cue] = voices;
+        assert.equal(cue.actor, actor);
+        assert.equal(voiceClip(cue).key, [7, 3, 2][actor] + "." + type);
+        const kind = { bomb: "Bomb", rocket: "Rocket" }[type] ?? "Play";
+        assert.equal(cue.at, batch.steps.find((s) => s.kind === kind).start);
+      }
+    }
+    assert.equal(seen.size, 14);
+    assert.deepEqual(seen, new Set(Object.keys(ddNames)));
+  }
+});
+
+test("Pass badge, persistent seat label, button and replay agree after restoring", async () => {
+  const { restore } = require("../../src/p4/table");
+  const { history } = require("../../src/history");
+  const t = table({ game: "dd", seed: 1 });
+  const { capture, play } = trace(t);
+  capture();
+  await play(() => ({ action: { type: "bid", arg: 0 } }));
+  await play(() => ({ action: { type: "bid", arg: 3 } }));
+  await play((v) => ({ action: { type: "play", arg: [v.hand[0].id] } }));
+  const [step] = await play(() => ({ action: { type: "pass" } }));
+  assert.equal(step.moves[0].to.face, "Pass");
+  const next = restore(t.checkpoint());
+  const g = adapt(next.view(), next.config);
+  const surface = layout("dd", g, [], 892, 333);
+  assert.equal(surface.parts.get("said2").html, "Pass");
+  assert.match(
+    require("../../src/view").table("dd", g, []).controls,
+    /data-cmd="pass"[^>]*>Pass<\/button>/,
+  );
+  const h = history();
+  const review = await h.open("history", 0, (p) => next.replay(p));
+  assert.match(review.body, / Pass/);
+  next.submit(next.command({ type: "pass" }));
+  assert.deepEqual(h.describe(next.events(), "dd"), [
+    "你 Pass",
+    "两家 Pass，重新领出",
+  ]);
+});
+
+test("DD recording audit rejects missing, duplicate, late and collapsed calls", () => {
+  const { verifyActions } = require("../r1/films-audit");
+  const actions = [
+    { kind: "bid", mode: "bid", bid: 0 },
+    { kind: "bid", mode: "rob", bid: 0, rob: true },
+    { kind: "play", combo: "triple1" },
+    { kind: "pass" },
+    { kind: "play", combo: "plane2" },
+    { kind: "play", combo: "bomb" },
+    { kind: "multiplier", cause: "bomb" },
+  ].map((a) => ({ ...a, actor: 1, revision: 1 }));
+  const steps = [
+    "decline",
+    "decline",
+    "play",
+    "pass",
+    "play",
+    "play",
+    "bomb",
+  ].map((event, at) => ({ event, at }));
+  const report = { id: "dd", opponentDelay: 480, actions, steps };
+  const sources = ["decline", "noRob", "triple1", "pass", "plane2", "", "bomb"]
+    .map((name, at) => name && { name: "zh0/3." + name, at })
+    .filter(Boolean);
+  const audit = (sources) => verifyActions(report, { sources });
+  audit(sources);
+  assert.equal(report.voiceChecks.length, 6);
+  for (const item of sources)
+    assert.throws(
+      () => audit(sources.filter((c) => c !== item)),
+      /Missing DD speech/,
+    );
+  assert.throws(() => audit([...sources, sources[2]]), /Speech without action/);
+  assert.throws(
+    () => audit([{ ...sources[0], at: 0.15 }]),
+    /Speech without action/,
+  );
+  assert.throws(() => audit([{ name: "zh0/3.triple", at: 2 }]), /expectedClip/);
+  assert.throws(() => audit([{ name: "zh0/3.plane", at: 4 }]), /expectedClip/);
+  assert.throws(
+    () => audit([{ name: "zh0/3.bomb", at: 5 }]),
+    /Speech without action/,
+  );
+});

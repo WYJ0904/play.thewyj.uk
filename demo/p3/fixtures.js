@@ -527,9 +527,9 @@ function fixture(game) {
           combo,
         );
         add("Sort", "余牌合拢", sort());
-        add("Pass", "右席过牌", [badge("不要", 890, 226, 118)], 810, 1);
-        add("Pass", "左席过牌", [badge("不要", 230, 226, 118)], 810, 2);
-        add("Sweep", "两过收牌 · 恢复首出", [
+        add("Pass", "右席 Pass", [badge("Pass", 890, 226, 118)], 810, 1);
+        add("Pass", "左席 Pass", [badge("Pass", 230, 226, 118)], 810, 2);
+        add("Sweep", "两家 Pass 后收牌 · 恢复首出", [
           clear(),
           ...group.map((k, i) => take(k, card(1028, 287 + i * 4, null, 74))),
         ]);

@@ -148,7 +148,7 @@ function landlord(g, l, sel) {
             .join("")
         : btn("hint", "提示") +
           btn("clear", "重选", "", "", !sel.length) +
-          btn("pass", "不出", "", "", !l.pass) +
+          btn("pass", "Pass", "", "", !l.pass) +
           btn("play", "出牌", "", "primary", !valid),
   };
 }

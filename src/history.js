@@ -159,9 +159,9 @@ function action(e, game) {
     case "play":
       return who + " " + ddNames[e.combo.type] + " · " + ranks(e.cards);
     case "pass":
-      return who + " 不出";
+      return who + " Pass";
     case "sweep":
-      return "两家不出，重新领出";
+      return "两家 Pass，重新领出";
     case "multiplier":
       return "当前倍数 × " + e.value;
     case "spring":

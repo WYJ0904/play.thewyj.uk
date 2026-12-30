@@ -300,7 +300,7 @@ function paint() {
     );
   else {
     button("出牌", () => act("play", selected), "primary");
-    if (l.pass) button("过", () => act("pass"));
+    if (l.pass) button("Pass", () => act("pass"));
   }
   button("提示", async () => {
     const d = await t.decide(task.request);
@@ -310,7 +310,7 @@ function paint() {
       type === "play" ? arg : ["discard", "riichi"].includes(type) ? [arg] : [];
     paint();
     const label = {
-      pass: "过",
+      pass: "Pass",
       raise: "加注至 " + arg,
       fold: "弃牌",
       call: l.check ? "过牌" : "跟注",

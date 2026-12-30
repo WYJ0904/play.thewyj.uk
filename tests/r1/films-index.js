@@ -63,7 +63,7 @@ function describe(a) {
     bottom: "揭底收牌",
     play: "出牌",
     sweep: "收牌",
-    pass: "不出",
+    pass: "Pass",
     spring: a.spring,
   }[a.kind];
 }

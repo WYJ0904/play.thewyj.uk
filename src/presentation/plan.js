@@ -98,6 +98,21 @@ const voices = {
   },
 };
 const speeds = { normal: 1, fast: 0.44, off: 0 };
+// Bomb and Rocket speak on their multiplier step, never twice on Play.
+const playVoices = new Set([
+  "single",
+  "pair",
+  "triple",
+  "triple1",
+  "triple2",
+  "straight",
+  "pairs",
+  "plane",
+  "plane1",
+  "plane2",
+  "four1",
+  "four2",
+]);
 function check(ok) {
   if (!ok) throw new TypeError("Invalid projected presentation data");
 }
@@ -213,11 +228,7 @@ function plan(game, viewer, events, previous, voiceFor) {
           : 0);
     steps.push({ id, kind, start });
     let voice = voices[game][kind];
-    if (
-      kind === "Play" &&
-      ["pair", "triple", "straight", "pairs", "plane"].includes(e.combo)
-    )
-      voice = e.combo;
+    if (kind === "Play" && playVoices.has(e.combo)) voice = e.combo;
     if (voiceFor) voice = voiceFor(game, e, voice);
     else if (e.noVoice) voice = undefined;
     if (voice)

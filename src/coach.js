@@ -72,7 +72,7 @@ function advice(v, role) {
   const { type, arg } = action;
   let text = reason;
   if (v.game === "dd") {
-    if (type === "pass") text = reason + "，点「不出」";
+    if (type === "pass") text = reason + "，点「Pass」";
     else {
       const team = v.landlord === 0 ? "地主" : "农民";
       text = team + " · " + (l.lead ? "你先出" : "压牌") + " · " + reason;

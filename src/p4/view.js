@@ -159,7 +159,7 @@ function errorFor(v, a) {
       return t === "bid" && l.bids.includes(x)
         ? ""
         : "请选择可用叫分或叫抢选项";
-    if (t === "pass") return l.pass ? "" : "首出不能过牌";
+    if (t === "pass") return l.pass ? "" : "首出不能选择 Pass";
     if (t !== "play" || !Array.isArray(x) || !x.length || x.length > 20)
       return "请选择要出的牌";
     const cards = v.hand.filter((c) => x.includes(c.id));

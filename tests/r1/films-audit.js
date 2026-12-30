@@ -64,7 +64,8 @@ async function publicActions() {
 }
 
 // Independent mapping from referee actions to visible steps and sound.
-// A busy voice bus may omit a call, but must never play a wrong speaker.
+// Check every heard call. The 480 ms landlord recording also requires
+// exactly one call for every bid, pass and played combination.
 function annotation(e) {
   switch (e.kind) {
     case "settle":
@@ -108,10 +109,9 @@ function annotation(e) {
         ? ["rob", "rob"]
         : ["bid", e.mode === "bid" ? "bid" + e.bid : "bid"];
     case "play":
-      return [
-        "play",
-        ["plane1", "plane2"].includes(e.combo) ? "plane" : e.combo,
-      ];
+      return ["bomb", "rocket"].includes(e.combo)
+        ? ["play"]
+        : ["play", e.combo];
     case "multiplier":
       return ["bomb", "rocket"].includes(e.cause) ? [e.cause, e.cause] : [];
     default:
@@ -128,6 +128,9 @@ function verifyActions(report, media) {
   );
   const expected = [];
   for (const a of report.actions) {
+    // A saved report may be audited again against another capture.
+    delete a.phrase;
+    delete a.audio;
     const [event, phrase] = annotation(a);
     if (!event) continue;
     expected.push(event);
@@ -165,6 +168,24 @@ function verifyActions(report, media) {
     report.voiceChecks.push(check);
     assert.equal(name, expectedClip, JSON.stringify(check));
     current.audio = name;
+  }
+  if (report.id === "dd" && report.opponentDelay === 480) {
+    let required = 0;
+    for (const [i, action] of report.actions.entries()) {
+      if (!["bid", "pass", "play"].includes(action.kind)) continue;
+      required++;
+      let call = action;
+      if (action.kind === "play" && ["bomb", "rocket"].includes(action.combo)) {
+        call = report.actions[i + 1];
+        assert.equal(call?.kind, "multiplier");
+        assert.equal(call.cause, action.combo);
+        assert.equal(call.actor, action.actor);
+        assert.equal(call.revision, action.revision);
+      }
+      assert.ok(call.audio, "Missing DD speech: " + JSON.stringify(call));
+    }
+    assert.ok(required > 0, "No DD actions to audit");
+    assert.equal(report.voiceChecks.length, required, "DD calls per action");
   }
 }
 module.exports = { publicActions, verifyActions };

@@ -499,7 +499,7 @@ function layout(id, g, sel, width, height, previous) {
           i,
           i ? x : cx + Math.min(W * 0.3, 175),
           cy + H * (i ? -0.105 : 0.092),
-          p.action,
+          bid ? p.action : "Pass",
           "said",
         );
     });

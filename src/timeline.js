@@ -628,27 +628,17 @@ function plan(before, s, facts) {
         break;
       }
       case "play": {
-        const combo = e.combo.type;
         const moves = list(s, "play").map((p) =>
           travel(pop(i, p.key), paint(p)),
         );
-        const voice = {
-          pair: "pair",
-          triple1: "triple",
-          straight: "straight",
-          pairs: "pairs",
-          plane: "plane",
-          plane1: "plane",
-          plane2: "plane",
-        }[combo];
         step("Play", [...moves, ...sweep(list(before, "play"))], {
-          combo: voice,
+          combo: e.combo.type,
         });
         sortHand(i);
         break;
       }
       case "pass":
-        step("Pass", [badge("不出", s.anchors[i])]);
+        step("Pass", [badge("Pass", s.anchors[i])]);
         break;
       case "sweep":
         step("Sweep", sweep(list(before, "play")));

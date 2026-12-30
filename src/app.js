@@ -412,7 +412,7 @@ function describeHint({ action, reason }) {
     fold: "弃牌",
     raise: "加注至 " + arg,
     play: "已选建议牌",
-    pass: "不出",
+    pass: "Pass",
     discard: "已选建议舍牌",
     riichi: "立直",
     tsumo: "自摸",
