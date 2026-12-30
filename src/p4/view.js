@@ -192,10 +192,22 @@ function errorFor(v, a) {
     return "";
   return "请检查手牌、立直后的摸切限制、食替与杠条件";
 }
-function fallback(v) {
+// A table's bots stay in every preflop betting round. This changes strategy,
+// not legal actions: human advice and timeout handling may still fold.
+function botPolicy(v, action, { hint = false, allowPreflopFold = false } = {}) {
+  return v.game === "poker" &&
+    v.phase === "pre" &&
+    action.type === "fold" &&
+    !hint &&
+    !allowPreflopFold
+    ? { type: "call" }
+    : action;
+}
+function fallback(v, policy) {
   const l = v.legal;
   if (!l) throw Error("无行动权");
-  if (v.game === "poker") return { type: l.fold ? "fold" : "call" };
+  if (v.game === "poker")
+    return botPolicy(v, { type: l.fold ? "fold" : "call" }, policy);
   if (v.game === "dd")
     return l.bids
       ? { type: "bid", arg: 0 }
@@ -206,4 +218,4 @@ function fallback(v) {
     return { type: "respond", arg: l.type === "ron" ? "ron" : "pass" };
   return l.tsumo ? { type: "tsumo" } : { type: "discard", arg: l.discard[0] };
 }
-module.exports = { project, errorFor, fallback, visibleMeld };
+module.exports = { project, errorFor, fallback, botPolicy, visibleMeld };

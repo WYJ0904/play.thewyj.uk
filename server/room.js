@@ -295,7 +295,7 @@ function wake(r, now) {
       }
       const { action } = decide(
         t.view(t.turn),
-        m.kind === "bot" ? m : { difficulty: "normal" },
+        m.kind === "bot" ? m : { difficulty: "normal", allowPreflopFold: true },
       );
       t.apply(t.turn, action);
     }

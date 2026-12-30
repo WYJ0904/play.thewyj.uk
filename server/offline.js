@@ -39,13 +39,17 @@ function matches(a, b) {
   );
 }
 
-// A V1.0 table can resume halfway through a hand. Only the hard landlord
-// policy changed for existing bot seats. Recompute its old legal move from the
-// same seat view rather than accepting a caller-supplied compatibility flag.
+// Older local tables can resume halfway through a hand. Historical preflop
+// folds were legal timeout fallbacks in V1.0/V1.5; accept that same action
+// only during offline verification, not from the new live bot strategy.
+// Recompute the old hard landlord policy from the same seat view.
 function validBotAction(action, view, config) {
   if (
     matches(action, decide(view, config).action) ||
-    matches(action, fallback(view))
+    matches(action, fallback(view)) ||
+    (config.game === "poker" &&
+      view.phase === "pre" &&
+      matches(action, fallback(view, { allowPreflopFold: true })))
   )
     return true;
   if (config.game !== "dd" || config.difficulty !== "hard") return false;

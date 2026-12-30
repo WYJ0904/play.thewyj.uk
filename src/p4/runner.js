@@ -1,5 +1,5 @@
 "use strict";
-const { errorFor, fallback } = require("./view");
+const { errorFor, fallback, botPolicy } = require("./view");
 // One outstanding decision per active table. Cancellation never means submit.
 function runner(createWorker) {
   let worker,
@@ -17,7 +17,7 @@ function runner(createWorker) {
     const ticket = ++id;
     return new Promise((resolve) => {
       const safe = () => ({
-        action: fallback(view),
+        action: fallback(view, { hint }),
         reason: "计算中断，采用合法保底动作",
         stop: "fallback",
       });
@@ -53,7 +53,7 @@ function runner(createWorker) {
           const { action, reason, info, used, stop } = data;
           finish({
             ticket,
-            action,
+            action: botPolicy(view, action, { hint }),
             reason: typeof reason === "string" ? reason : "",
             info,
             used,

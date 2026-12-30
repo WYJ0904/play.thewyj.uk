@@ -1,5 +1,5 @@
 "use strict";
-const { fallback, errorFor } = require("./view");
+const { fallback, errorFor, botPolicy } = require("./view");
 const { holdem } = require("./holdem");
 const { landlord } = require("./landlord");
 const { riichi } = require("./riichi");
@@ -21,6 +21,7 @@ function decide(
     difficulty = "normal",
     style = "balanced",
     hint = false,
+    allowPreflopFold = false,
     nodes,
     ms = Infinity,
     signal,
@@ -33,6 +34,7 @@ function decide(
     level < 0 ||
     bias < -1 ||
     typeof hint !== "boolean" ||
+    typeof allowPreflopFold !== "boolean" ||
     !Number.isInteger(requested) ||
     requested < 0 ||
     requested > 100000 ||
@@ -62,10 +64,11 @@ function decide(
       more,
     });
   const valid = result && !errorFor(view, result.action);
+  const policy = { hint, allowPreflopFold };
   return {
     ...(valid
-      ? result
-      : { action: fallback(view), reason: "采用合法保底动作" }),
+      ? { ...result, action: botPolicy(view, result.action, policy) }
+      : { action: fallback(view, policy), reason: "采用合法保底动作" }),
     used,
     stop,
   };

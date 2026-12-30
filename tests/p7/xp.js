@@ -125,10 +125,14 @@ test("锦标赛正常淘汰即确认名次，恢复相同事件可去重，继�
     mode: "tournament",
     n: 4,
     difficulty: "easy",
-    seed: 1,
+    seed: 2,
   });
+  // No preflop bot folds can make an opening four-way shove end the
+  // entire tournament. Establish unequal stacks before the second-hand shove.
   await play(t, (l) =>
-    l.canRaise ? { type: "raise", arg: l.max } : { type: "call" },
+    t.cursor.handId > 1 && l.canRaise
+      ? { type: "raise", arg: l.max }
+      : { type: "call" },
   );
   a.equal(t.finished, false);
   const first = offlineRecord(t);
