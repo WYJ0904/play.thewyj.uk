@@ -1,11 +1,15 @@
 "use strict";
 
-// A single optional explanation in Settings. Keep this outside the command
-// router so opening it never pauses a hand or changes the associated option.
-function assistInfo() {
-  return `<button type="button" class="info-mark" aria-label="什么是向听与振听？" aria-describedby="assist-info" aria-expanded="false">
+// Only static labels and explanations from the settings and lobby views.
+// Keep this outside the command router so opening it never pauses a hand.
+function assistInfo(
+  id = "assist-info",
+  label = "什么是向听与振听？",
+  text = "向听数表示离听牌还差几步。振听时不能荣和，仍可自摸。",
+) {
+  return `<button type="button" class="info-mark" aria-label="${label}" aria-describedby="${id}" aria-expanded="false">
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8"/><path d="M10 8.5V15M10 5v2"/></svg>
-  </button><span role="tooltip" id="assist-info" hidden>向听数表示离听牌还差几步。振听时不能荣和，仍可自摸。</span>`;
+  </button><span role="tooltip" id="${id}" hidden>${text}</span>`;
 }
 function listen(doc) {
   let trigger, bubble, pointer;
@@ -24,9 +28,11 @@ function listen(doc) {
     bubble.hidden = false;
     const r = b.querySelector("svg").getBoundingClientRect();
     // Keep the buttons in the right column accessible even on a narrow phone.
-    const end =
+    const column =
       b.closest("dialog").querySelector(".segment").getBoundingClientRect()
         .left - 6;
+    // In landscape the seat controls can be to the right of that column.
+    const end = r.left > column ? innerWidth - 8 : column;
     bubble.style.maxWidth = Math.max(120, end - 8) + "px";
     const w = bubble.offsetWidth,
       h = bubble.offsetHeight;

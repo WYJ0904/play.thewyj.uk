@@ -1,0 +1,75 @@
+{
+  "name": "round-play-api",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "migrations": [
+    {
+      "tag": "p7-v1",
+      "new_sqlite_classes": [
+        "Directory",
+        "Room"
+      ]
+    }
+  ],
+  "vars": {
+    "SITE": "https://play.thewyj.uk"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DIRECTORY",
+        "class_name": "Directory"
+      },
+      {
+        "name": "ROOM",
+        "class_name": "Room"
+      }
+    ]
+  },
+  "env": {
+    "preview": {
+      "name": "round-play-api-preview",
+      "vars": {
+        "SITE": "https://p7.play-thewyj-uk.pages.dev"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "DIRECTORY",
+            "class_name": "Directory"
+          },
+          {
+            "name": "ROOM",
+            "class_name": "Room"
+          }
+        ]
+      }
+    },
+    "local": {
+      "name": "round-play-api-local",
+      "vars": {
+        "SITE": "http://127.0.0.1:8787"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "DIRECTORY",
+            "class_name": "Directory"
+          },
+          {
+            "name": "ROOM",
+            "class_name": "Room"
+          }
+        ]
+      }
+    }
+  }
+}

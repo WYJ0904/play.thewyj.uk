@@ -11,7 +11,10 @@ const pkg = require("../package.json");
 const lock = require("../package-lock.json");
 assert.equal(pkg.private, true);
 assert.equal(pkg.version, lock.version);
-assert.deepEqual(pkg.dependencies, { "@kobalab/majiang-core": "1.4.1" });
+assert.deepEqual(pkg.dependencies, {
+  "@kobalab/majiang-core": "1.4.1",
+  "qrcode-generator": "2.0.4",
+});
 for (const [name, p] of Object.entries(lock.packages)) {
   if (!name) continue;
   assert.match(p.resolved, /^https:\/\/registry\.npmjs\.org\//, name);
@@ -39,6 +42,16 @@ for (const name of names) {
 }
 const html = read("dist/index.html").toString();
 assert.match(html, /AI 合成语音/);
+assert.match(html, /<title>Round 闲局<\/title>/);
+const logo =
+  "data:image/svg+xml;base64," +
+  read("assets/branding/round-logo.svg").toString("base64");
+assert.ok(
+  html.includes('<link rel="icon" type="image/svg+xml" href="' + logo + '">'),
+);
+assert.ok(html.includes("url(" + logo + ")"));
+assert.ok(html.includes('["apple-touch-icon","/icon-192.png"]'));
+assert.ok(html.includes("Copyright (c) 2009 Kazuhiko Arase"));
 assert.ok(
   !/<(?:script|iframe|audio|video|img)\b[^>]*\bsrc=["'](?:https?:)?\/\//i.test(
     html,
@@ -52,9 +65,16 @@ assert.match(
   read("dist/_headers").toString(),
   /\/sw\.js\s+Cache-Control:\s*no-cache/i,
 );
+assert.match(read("dist/_headers").toString(), /Cache-Control: .*no-transform/i);
 
-// The approved P5-R1 effects, fallback pack and music must remain byte-identical.
+// Keep the approved brand, effects, fallback pack and music byte-identical.
 const fixed = {
+  "assets/branding/round-logo.svg":
+    "5582eacfcb200ec1b5d6a9bc29fd7f56c95868e12cc6cb2674ad2046ed1afd44",
+  "assets/branding/icon-192.png":
+    "d18383ff15058a58c513e82a26744e862dbe71491b6a48edd346d1ca69843393",
+  "assets/branding/icon-512.png":
+    "f4870a82e3e4ad4053a4c46db86d188f2bb4bc256766eb495ae48fb281ebe83e",
   "src/audio/fx.mp3":
     "45158953fb8fab30eb338a1c183d0984cff6099a35af86dd8f3f2e8c0e324b84",
   "src/audio/fx.json":
@@ -90,6 +110,8 @@ for (const pack of ["fx", "clips", "lounge", "ja", "zh0", "zh4"]) {
   }
 }
 const manifest = JSON.parse(read("dist/manifest.webmanifest"));
+assert.equal(manifest.name, "Round 闲局");
+assert.equal(manifest.short_name, "Round 闲局");
 assert.equal(manifest.start_url, "/");
 assert.equal(manifest.scope, "/");
 assert.equal(manifest.display, "standalone");
@@ -99,6 +121,7 @@ for (const n of [192, 512]) {
     manifest.icons.some((i) => i.src === src && i.sizes === n + "x" + n),
   );
   const icon = read("dist" + src);
+  assert.deepEqual(icon, read("assets/branding" + src));
   assert.equal(icon.readUInt32BE(16), n);
   assert.equal(icon.readUInt32BE(20), n);
 }

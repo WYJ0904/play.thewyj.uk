@@ -188,7 +188,10 @@ class Landlord {
         this.players[i].cards.push(card);
         this.trace?.card(i, i === 0 ? card.id : undefined);
       }
-    this.players.forEach((p) => (p.cards = this.sorted(p.cards)));
+    this.players.forEach((p, i) => {
+      this.trace?.privateDeal?.(i, p.cards.map((c) => c.id));
+      p.cards = this.sorted(p.cards);
+    });
     this.bottom = this.deck;
     this.phase = "bid";
     this.turn = (this.round - 1) % 3;

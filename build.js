@@ -21,6 +21,10 @@ const script = require("esbuild").buildSync({
   target: "es2022",
   legalComments: "inline",
 }).outputFiles[0].text;
+const brand = "Round 闲局";
+const logo =
+  "data:image/svg+xml;base64," +
+  fs.readFileSync("assets/branding/round-logo.svg").toString("base64");
 const css = [
   "style",
   "table",
@@ -32,21 +36,34 @@ const css = [
   "coach",
   "art/deck",
   "art/tiles",
+  "online/ui",
+  "online/table",
 ]
   .map((name) => read("src/" + name + ".css"))
   .join("\n")
+  .replaceAll("ROUND_LOGO", logo)
   .replace("DECK_PLATES", () => require("./src/art/deck/press")())
   .replaceAll("FELT_TEXTURE", texture(false))
   .replace("WOOD_TEXTURE", texture(true));
 const license = read("node_modules/@kobalab/majiang-core/LICENSE");
 const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' wss://play.thewyj.uk/api/ wss://p7.play-thewyj-uk.pages.dev/api/ ws://127.0.0.1:8787/api/; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0070d1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ctext y=%2227%22 font-size=%2230%22 fill=%22%230070d1%22%3E♣%3C/text%3E%3C/svg%3E"><title>闲局 · 本地棋牌</title><style>${css}</style></head>
+<link rel="icon" type="image/svg+xml" href="${logo}">
+<title>${brand}</title><style>${css}</style></head>
 <body><main></main><dialog></dialog><!-- @kobalab/majiang-core 1.4.1
-${license} --><script>
-if(location.protocol!=='file:'){const l=document.createElement("link");l.rel="manifest";l.href="/manifest.webmanifest";document.head.append(l)}
+${license} --><!-- qrcode-generator 2.0.4
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+${license.slice(license.indexOf("Permission is hereby granted"))} --><script>
+if(location.protocol!=='file:'){
+  for (const [rel,href] of [["manifest","/manifest.webmanifest"],["apple-touch-icon","/icon-192.png"]]){
+    const link = document.createElement("link"); link.rel=rel; link.href=href; document.head.append(link)
+  }
+}
 ${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 write("index.html", html);
 write("LICENSE-majiang.txt", license);
@@ -92,36 +109,15 @@ function texture(wood) {
   ]);
   return "data:image/png;base64," + png.toString("base64");
 }
+// Raster derivatives of the same SVG, reproducible with node qa/brand-icons.js.
 const icons = [192, 512].map((n) => {
-  const raw = Buffer.alloc((n * 3 + 1) * n);
-  for (let y = 0; y < n; y++)
-    for (let x = 0; x < n; x++) {
-      const a = Math.abs(x / n - 0.5),
-        b = Math.abs(y / n - 0.5);
-      const mark = Math.hypot(Math.min(a, b), Math.max(a, b) - 0.194) < 0.139;
-      raw.set(
-        mark ? [255, 255, 255] : [0, 112, 209],
-        y * (n * 3 + 1) + 1 + x * 3,
-      );
-    }
   const src = "/icon-" + n + ".png";
-  write(
-    src.slice(1),
-    Buffer.concat([
-      Buffer.from("89504e470d0a1a0a", "hex"),
-      chunk(
-        "IHDR",
-        Buffer.concat([int(n), int(n), Buffer.from([8, 2, 0, 0, 0])]),
-      ),
-      chunk("IDAT", zlib.deflateSync(raw)),
-      chunk("IEND", Buffer.alloc(0)),
-    ]),
-  );
+  write(src.slice(1), fs.readFileSync("assets/branding" + src));
   return { src, type: "image/png", sizes: n + "x" + n };
 });
 const manifest = JSON.stringify({
-  name: "闲局 · 本地棋牌",
-  short_name: "闲局",
+  name: brand,
+  short_name: brand,
   start_url: "/",
   scope: "/",
   display: "standalone",
@@ -157,6 +153,6 @@ write(
 );
 write(
   "_headers",
-  "/sw.js\n  Cache-Control: no-cache\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n",
+  "/sw.js\n  Cache-Control: no-cache\n/*\n  Cache-Control: max-age=0, must-revalidate, no-transform\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n",
 );
 console.log("dist/index.html", Buffer.byteLength(html), "bytes");

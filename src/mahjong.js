@@ -382,6 +382,9 @@ class Mahjong {
     const all = order.flatMap((i) =>
       this.calls(i, t, from).map((call) => ({ i, call })),
     );
+    this.offerCalls(from, t, all, skipHuman);
+  }
+  offerCalls(from, t, all, skipHuman) {
     const human = all.filter((x) => x.i === 0).map((x) => x.call);
     if (human.length && !skipHuman) {
       // Other bots' higher-priority calls are respected if selected after the human decision.

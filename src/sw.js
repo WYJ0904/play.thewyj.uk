@@ -8,7 +8,11 @@ self.addEventListener("install", (event) =>
         c.addAll(
           Object.entries(assets).map(
             ([url, integrity]) =>
-              new Request(url, { integrity, cache: "reload" }),
+              new Request(url, {
+                integrity,
+                cache: "reload",
+                credentials: "omit",
+              }),
           ),
         ),
       ),
@@ -25,7 +29,15 @@ self.addEventListener("activate", (event) =>
 );
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin || event.request.method !== "GET") return;
+  // Only install-time shell assets are cacheable. Room, account and XP
+  // responses never enter Cache Storage, even on a same-origin GET.
+  if (
+    url.origin !== location.origin ||
+    event.request.method !== "GET" ||
+    url.pathname.startsWith("/api/") ||
+    event.request.headers.has("Authorization")
+  )
+    return;
   const path =
     event.request.mode === "navigate" &&
     /^\/(mahjong|poker|landlord|help|settings|index\.html)?\/?$/.test(

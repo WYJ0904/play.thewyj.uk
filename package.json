@@ -5,7 +5,7 @@
     "prettier": "https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz"
   },
   "name": "xianju",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "scripts": {
     "build": "node build.js",
     "test": "node --test tests/rules.js tests/p2.js && node tests/smoke.js",
@@ -16,6 +16,7 @@
   },
   "private": true,
   "dependencies": {
-    "@kobalab/majiang-core": "1.4.1"
+    "@kobalab/majiang-core": "1.4.1",
+    "qrcode-generator": "2.0.4"
   }
 }

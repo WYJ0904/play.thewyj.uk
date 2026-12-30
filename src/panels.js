@@ -34,7 +34,7 @@ const rules = {
     ["休闲桌", "下局为失去全部筹码的座位补至 1000。仅剩一人有筹码时全桌重置。"],
     [
       "淘汰锦标赛",
-      "每 8 手升盲，零筹码者淘汰，出局后可逐手观战。同手出局按手前筹码排名，相同则并列。最后保有筹码者夺冠。",
+      "每 8 手升盲，零筹码者淘汰，单机出局后可逐手观战。同手出局按手前筹码排名，相同则并列。最后保有筹码者夺冠。",
     ],
   ],
   dd: [
@@ -142,7 +142,9 @@ function result(g) {
       g.blinds.big +
       " · " +
       (g.places[0]
-        ? "你已出局，可继续观战"
+        ? g.online
+          ? "本次参赛已结束"
+          : "你已出局，可继续观战"
         : "尚余 " + g.places.filter((x) => !x).length + " 人") +
       "</p>";
   else if (g.ended) html += "<p>本场结束 · 最终顺位</p>";
@@ -165,7 +167,9 @@ function result(g) {
       ? G.pokerNames[g.results[i]?.[0] ?? 0]
       : poker
         ? !p.count
-          ? "观战"
+          ? g.online
+            ? "已淘汰"
+            : "观战"
           : p.fold
             ? "弃牌"
             : "获池"
@@ -176,6 +180,15 @@ function result(g) {
             : "农民";
     html += `<div class="line"><b>${g.places?.[i] ? "第 " + g.places[i] + " 名 · " : ""}${p.name}</b><span class="outcome">${reveal ? '<span class="mini">' + cards(p.cards) + "</span>" : ""}${status}</span><strong class="${delta < 0 ? "loss" : ""}">${score(delta)}</strong><span>共 ${balance}</span></div>`;
   }
+  if (g.online)
+    return (
+      html +
+      '<div class="actions">' +
+      (g.complete
+        ? btn("home", "返回大厅", "", "primary")
+        : btn("close", "返回牌桌")) +
+      "</div>"
+    );
   if (g.practice)
     return (
       html +
@@ -246,7 +259,7 @@ function content(
       const toggle = (cmd, enabled, off = "关闭") =>
         `<button type="button" data-cmd="${cmd}" aria-pressed="${enabled}" class="toggle">${enabled ? "开启" : off}</button>`;
       body =
-        (g && !g.practice
+        (g && !g.online && !g.practice
           ? row(
               [modes[g.game].name, levels[g.difficulty], styles[g.style]].join(
                 " · ",
@@ -262,10 +275,16 @@ function content(
             state.motion,
           ),
         ) +
-        row(
-          "对手出牌速度",
-          segment("speed", { 120: "快", 480: "标准", 920: "慢" }, state.speed),
-        ) +
+        (g?.online
+          ? ""
+          : row(
+              "对手出牌速度",
+              segment(
+                "speed",
+                { 120: "快", 480: "标准", 920: "慢" },
+                state.speed,
+              ),
+            )) +
         row(
           "外观",
           segment(
@@ -287,7 +306,7 @@ function content(
         (legacy && !g?.practice
           ? "<p>" + legacy + "</p>" + btn("migrate", "导入旧版设置")
           : "") +
-        "<details><summary>关于闲局</summary><p>本地算法对局。积分与筹码无货币价值，不能兑换。</p><p>日麻语音为日语，德州和斗地主为普通话，均由 AI 合成。请保留合成标识，未经本人明确同意和必要授权不得仿制其声音。</p><p>日麻计分 · @kobalab/majiang-core 1.4.1<br>© 2021 Satoshi Kobayashi · MIT</p></details>";
+        "<details><summary>关于 Round 闲局</summary><p>单机对局、好友房和公共匹配。积分与筹码无货币价值，不能兑换。</p><p>日麻语音为日语，德州和斗地主为普通话，均由 AI 合成。请保留合成标识，未经本人明确同意和必要授权不得仿制其声音。</p><p>日麻计分 · @kobalab/majiang-core 1.4.1<br>© 2021 Satoshi Kobayashi · MIT</p></details>";
       break;
     }
     case "setup": {
@@ -398,12 +417,12 @@ function content(
       break;
     case "rules":
       title = modes[pending].name + "规则";
-      body = rulePage(pending, g?.practice);
+      body = rulePage(pending, g?.practice || g?.online);
       break;
     case "log":
       title = "牌局记录";
       body =
-        (g?.practice
+        (g?.practice || g?.online
           ? ""
           : '<div class="actions">' +
             btn("history", "回放本局", 0) +

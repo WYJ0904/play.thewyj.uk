@@ -13,6 +13,12 @@ const { history: historyPages } = require("./history");
 const { content } = require("./panels");
 const { state, lobby, table, tool, levels, styles } = require("./view");
 const { tileName } = require("./riichi");
+const { createLobby } = require("./online/ui");
+const { createTableUI } = require("./online/table-ui");
+const { createSync } = require("./online/sync");
+const { createClient } = require("./online/client");
+const { rotate } = require("./online/rotate");
+const { offlineRecord } = require("./online/xp");
 
 const main = document.querySelector("main"),
   panel = document.querySelector("dialog");
@@ -61,6 +67,100 @@ let db,
   log = [],
   hintText = "",
   requestPage = 0;
+let tableUI;
+const sync = createSync(() => networkLobby.update());
+const net = createClient(sync, {
+  state(p, animate) {
+    if (p.status === "waiting") {
+      networkLobby.room(p);
+      return;
+    }
+    networkLobby.close();
+    const first = !current?.online;
+    if (first) {
+      leave();
+      state.active = pending = p.config.game;
+      current = {
+        online: true,
+        t: {
+          config: { ...p.config, style: "balanced", difficulty: "normal" },
+          cancel() {},
+          view: () => current.projection,
+        },
+      };
+    }
+    const projected = rotate(p.view, animate ? p.events : []);
+    const same = current.packet?.revision === p.revision;
+    current.packet = p;
+    current.projection = projected.view;
+    current.members = p.members
+      .slice(p.seat)
+      .concat(p.members.slice(0, p.seat));
+    current.roster = current.members.map((m, i) =>
+      m.kind === "bot"
+        ? "算法" + (((i + p.seat) % p.config.n) + 1)
+        : m.name.replace(/[<>&"']/g, ""),
+    );
+    if (same) {
+      tableUI?.update(p);
+      if (!locked) {
+        decorate(g, current);
+        redraw();
+      }
+      return;
+    }
+    if (panel.open && ["result", "raisePanel"].includes(page)) {
+      panel.close();
+      page = "";
+    }
+    epoch++;
+    for (const e of projected.events) e.matchId = p.matchId;
+    display(projected.events, p.status === "finished").catch(fault);
+  },
+  away() {
+    tableUI?.connection(false);
+    if (!tableUI) networkLobby.notice("连接中断，正在重连。");
+  },
+  end(text) {
+    home();
+    networkLobby.notice(text);
+    sync.refresh();
+  },
+  error(text) {
+    if (current?.online) {
+      msg = text;
+      redraw();
+    } else networkLobby.notice(text);
+  },
+  hint(p) {
+    if (current?.online && g.view.legal) {
+      describeHint(p);
+      redraw();
+    }
+  },
+  bubble(i, phrase) {
+    tableUI?.bubble(i, phrase);
+  },
+});
+const networkLobby = createLobby({
+  main,
+  sync,
+  join: (kind, body) => {
+    if (state.sound) audio.unlock();
+    return net.join(kind, body);
+  },
+  command: net.command,
+  exit: home,
+});
+function decorate(g, entry) {
+  g.online = true;
+  g.noHints = !entry.packet.config.hints;
+  g.complete = entry.packet.status === "finished";
+  g.players.forEach((row, i) => {
+    row.name = entry.roster[i];
+    row.member = entry.members[i];
+  });
+}
 function url(key, replace = false) {
   const dest = (file ? "#" : "") + (paths[key] || "/");
   if ((file ? location.hash : location.pathname) !== dest)
@@ -115,6 +215,7 @@ function refreshCards() {
 function paintHome() {
   refreshCards();
   main.innerHTML = lobby();
+  networkLobby.paint();
   note();
 }
 function lock(value) {
@@ -132,6 +233,12 @@ function pause() {
 }
 function leave() {
   pause();
+  tableUI?.destroy();
+  tableUI = null;
+  if (current?.online) {
+    net.exit();
+    sync.refresh();
+  }
   course?.destroy();
   course = coach = null;
   requestPage++;
@@ -148,6 +255,8 @@ function leave() {
   page = "";
 }
 function home() {
+  if (!current?.online) net.exit();
+  networkLobby.close();
   leave();
   url("");
   paintHome();
@@ -181,6 +290,7 @@ function schedule() {
   clearTimeout(timer);
   if (
     !current ||
+    current.online ||
     locked ||
     panel.open ||
     document.hidden ||
@@ -204,6 +314,7 @@ function controls() {
     extra.title = hintText;
   }
   bar.querySelector(".actions").innerHTML = v.controls;
+  if (g.noHints) bar.querySelector('[data-cmd="hint"]')?.remove();
   coach?.(g, sel);
   lock(false);
   schedule();
@@ -221,6 +332,7 @@ function persist(entry, prior) {
     }
     return;
   }
+  if (entry.t.cursor.seat === -1) sync.enqueue(offlineRecord(entry.t));
   if (!db) return;
   const options = prior ? { replace: true, prior: prior.t } : {};
   // Start the durable write at acceptance. Leaving during an animation must
@@ -236,11 +348,12 @@ async function display(facts = [], settle = false) {
     entry = current;
   if (facts.some((f) => f.kind === "deal")) log = [];
   if (facts.length)
-    log = [...archive.describe(facts, state.active).reverse(), ...log].slice(
-      0,
-      240,
-    );
+    log = [
+      ...archive.describe(facts, state.active, entry.roster).reverse(),
+      ...log,
+    ].slice(0, 240);
   g = adapt(entry.t.view(), entry.t.config, facts, log);
+  if (entry.online) decorate(g, entry);
   if (entry.role) g.practice = entry.role;
   sel = [];
   msg = hintText = "";
@@ -248,8 +361,10 @@ async function display(facts = [], settle = false) {
     main.innerHTML = table(g.game, g, sel, "").shell;
     if (entry.role) coach = mountCoach(main, entry);
     stage = mount(main.querySelector(".arena"), g.game, audio, state.motion);
+    if (entry.online) tableUI = createTableUI(main, net.command);
     note();
   }
+  if (entry.online) tableUI.update(entry.packet);
   lock(true);
   main.querySelector(".prompt").textContent = facts.some(
     (f) => f.kind === "deal",
@@ -300,6 +415,10 @@ function selectGame(id) {
   show("setup");
 }
 function navigate() {
+  if (!current?.online && document.querySelector(".round-lobby[open]")) {
+    net.exit();
+    networkLobby.close();
+  }
   const route = file
     ? location.hash.slice(1)
     : location.pathname.replace(/\/$/, "");
@@ -390,7 +509,7 @@ async function dismiss() {
   lesson = null;
   page = "";
   panel.close();
-  url(current?.role ? "help" : state.active, true);
+  if (!current?.online) url(current?.role ? "help" : state.active, true);
   if (!current) {
     audio.stop();
     return paintHome();
@@ -442,9 +561,16 @@ async function act(action) {
   }
   lock(true);
   clearTimeout(timer);
+  if (entry.online) {
+    if (!net.command(hint ? "hint" : "act", hint ? {} : { action })) {
+      msg = "请等待重新连接";
+      redraw();
+    } else if (hint) lock(false);
+    return;
+  }
   const result =
     !action || hint
-      ? await t.decide(decisions.request)
+      ? await t.decide(decisions.request, { hint })
       : t.submit(t.command(action));
   if (ticket !== epoch || current !== entry) return;
   // Cancellation while hidden releases only the pending decision. Playback
@@ -490,6 +616,20 @@ async function click(b) {
     if (current && state.sound) audio.unlock();
     return;
   }
+  if (
+    current?.online &&
+    [
+      "next",
+      "reset",
+      "start",
+      "history",
+      "records",
+      "learn",
+      "continue",
+      "replaceYes",
+    ].includes(cmd)
+  )
+    return;
   if (current?.role) {
     if (cmd === "home") return study(g.game);
     if (cmd === "finishPractice" && g.done) {
@@ -696,6 +836,13 @@ async function boot() {
       warning = "离线缓存未启用。";
       note();
     });
-  return navigate();
+  const resume =
+    !file &&
+    location.pathname === "/" &&
+    !new URL(location.href).searchParams.has("join");
+  sync.start();
+  const initial = navigate();
+  if (resume) net.resume();
+  return initial;
 }
 boot().catch(fault);

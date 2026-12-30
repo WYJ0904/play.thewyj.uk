@@ -41,7 +41,7 @@ function adapt(v, config, facts = [], log = []) {
       indicators: () => v.indicators,
       seat: (i) => 27 + ((i - v.dealer + 4) % 4),
       furiten: () => !!v.furiten,
-      offer: v.legal,
+      offer: v.legal ?? v.declaration,
       kanCount: v.kanCount ?? v.indicators.length - 1,
     });
   if (v.game === "poker")

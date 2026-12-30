@@ -1,6 +1,7 @@
 "use strict";
 const G = require("./engine");
 const { tile, card } = require("./view");
+const { identity } = require("./online/table-ui");
 const rad = Math.PI / 180;
 function axis(i, u, v) {
   // u increases towards the seat's own right. v increases towards the rail.
@@ -133,7 +134,7 @@ function layout(id, g, sel, width, height, previous) {
     const scores = g.players
       .map(
         (p, i) =>
-          `<div class="${g.turn === i ? "current" : ""}"><b>${G.tileName(g.seat(i))}</b><span>${p.name}</span><strong>${g.scores[i]}</strong></div>`,
+          `<div class="${g.turn === i ? "current" : ""}"><b>${G.tileName(g.seat(i))}</b><span>${identity(p)}</span><strong>${g.scores[i]}</strong></div>`,
       )
       .join("");
     add(
@@ -484,7 +485,7 @@ function layout(id, g, sel, width, height, previous) {
         i !== 0,
         i === 0,
       );
-      const info = `<b>${p.name}</b> ${role(i)} <em>${p.cards.length} 张</em>${!i ? "　" + g.score[i] + " 分" : ""}`;
+      const info = `<b>${identity(p)}</b> ${role(i)} <em>${p.cards.length} 张</em>${!i ? "　" + g.score[i] + " 分" : ""}`;
       label(
         "seat" + i,
         i,
@@ -712,7 +713,7 @@ function layout(id, g, sel, width, height, previous) {
       i,
       x,
       tagY,
-      `<div>${badges} <b>${p.name}</b> <em>${p.stack}</em></div>${action ? "<span>" + action + "</span>" : ""}`,
+      `<div>${badges} <b>${identity(p)}</b> <em>${p.stack}</em></div>${action ? "<span>" + action + "</span>" : ""}`,
       "pname " +
         (near ? "hero " : "") +
         (!u ? "axial " : "") +

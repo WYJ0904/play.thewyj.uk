@@ -43,7 +43,8 @@ const plain = (text) =>
   String(text).replace(/[<>&"']/g, (c) => "＜＞＆＂＇"["<>&\"'".indexOf(c)]);
 
 // Only the fields declared for a public action are read. Never echo raw payloads.
-function action(e, game) {
+function action(e, game, roster = names) {
+  const seat = (i) => roster[i] ?? "";
   const who = seat(e.actor);
   switch (e.kind) {
     case "deal":
@@ -172,10 +173,10 @@ function action(e, game) {
         : "本局结算";
   }
 }
-const describe = (facts, game) =>
+const describe = (facts, game, roster) =>
   facts
     .filter((e) => e.visibility === "public")
-    .map((e) => action(e, game))
+    .map((e) => action(e, game, roster))
     .filter(Boolean)
     .map(plain);
 

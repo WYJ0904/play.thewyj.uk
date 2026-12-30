@@ -1,5 +1,21 @@
 {
   "name": "play-thewyj-uk",
   "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "services": [
+    {
+      "binding": "ROUND",
+      "service": "round-play-api-preview"
+    }
+  ],
+  "env": {
+    "production": {
+      "services": [
+        {
+          "binding": "ROUND",
+          "service": "round-play-api"
+        }
+      ]
+    }
+  }
 }

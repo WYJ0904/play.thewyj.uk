@@ -81,10 +81,11 @@ function riichi(v, b) {
   const threats = players.filter((p, i) => p.riichi && i !== seat).length;
   const gap = scores[seat] - Math.max(...scores.filter((_, i) => i !== seat));
   const final = v.round === v.length - 1;
-  const guard =
-    (1 - b.style * 0.34) *
-    (final && gap > 0 ? 1.6 : final && gap < -4000 ? 0.55 : 1) *
-    (v.left < 18 ? 1.25 : 1);
+  const guard = b.hint
+    ? 1
+    : (1 - b.style * 0.34) *
+      (final && gap > 0 ? 1.6 : final && gap < -4000 ? 0.55 : 1) *
+      (v.left < 18 ? 1.25 : 1);
   const dora = v.indicators.map((x) => nextDora(x.t));
   const n = me.melds.length,
     c = counts(hand),
@@ -118,13 +119,16 @@ function riichi(v, b) {
         a.some((k, t) => k >= 3 && values(v, t)) ||
           me.melds.some((m) => m.kind === "trip" && values(v, m.t)),
       );
+    // At the beginner hint level explain direct shapes only. Other profiles
+    // also weigh future connections through a missing middle tile.
+    const beginner = b.hint && b.level === 0;
     const links = sum(
       a.map((k, t) =>
         !k
           ? 0
           : (k > 1 ? 3 : 0) +
             (t < 27 && t % 9 < 8 && a[t + 1] ? 2 : 0) +
-            (t < 27 && t % 9 < 7 && a[t + 2] ? 1 : 0),
+            (!beginner && t < 27 && t % 9 < 7 && a[t + 2] ? 1 : 0),
       ),
     );
     const value =
@@ -138,7 +142,7 @@ function riichi(v, b) {
     const defense =
       sum(risks.map((r) => r.risk)) *
       guard *
-      [8, 48, 95][b.level] *
+      (b.hint ? [5, 24, 48] : [8, 48, 95])[b.level] *
       (sh === 0 ? 0.42 : sh >= 2 ? 1.45 : 1);
     list.push({ ...x, sh, risks, yaku, score: value - defense, rest, a });
   }
@@ -146,7 +150,14 @@ function riichi(v, b) {
   list.sort((a, b) => b.score - a.score);
   const min = Math.min(...list.map((o) => o.sh));
   for (const o of list) {
-    if (!b.level || o.sh !== min || o.sh > b.level || !b.more()) continue;
+    // A suggestion looks one stage less far and omits the yaku-by-wait pass.
+    if (
+      !b.level ||
+      o.sh !== min ||
+      o.sh > b.level - Number(b.hint) ||
+      !b.more()
+    )
+      continue;
     let outs = 0,
       ron = 0,
       complete = true;
@@ -161,7 +172,7 @@ function riichi(v, b) {
       o.a[t]--;
       if (!good) continue;
       outs += 4 - vis[t];
-      if (b.level === 2 && o.sh === 0) {
+      if (!b.hint && b.level === 2 && o.sh === 0) {
         const win = { t, red: false };
         const s = scoreMah([...o.rest, win], me.melds, win, {
           i: seat,

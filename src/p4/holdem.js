@@ -42,8 +42,9 @@ function holdem(v, b) {
   const { others, layers, pot, effective, position } = price(v);
   const known = new Set([...v.hand, ...v.board].map((c) => c.id));
   const deck = standard().filter((c) => !known.has(c.id));
-  // Table.decide only returns hints to seat 0. All other seats are bots.
-  const sample = cardSamples(v.seat, known, v.seat === 0);
+  // A human can sit anywhere. The auxiliary sampler never advances a play stream.
+  const sample = cardSamples(v.seat, known, b.hint);
+  const advanced = b.level === 2 && !b.hint;
   const l = v.legal,
     bb = v.blinds.big,
     me = v.players[v.seat];
@@ -66,7 +67,7 @@ function holdem(v, b) {
       const a = take(),
         c = take();
       ranks[i] = cmp(hero, handScore([a, c, ...board]));
-      if (b.level === 2 && v.players[i].bet > (v.phase === "pre" ? bb : 0)) {
+      if (advanced && v.players[i].bet > (v.phase === "pre" ? bb : 0)) {
         // Weight a bettor's plausible holdings on the *current* street only.
         const strong =
           v.phase === "pre"
@@ -91,10 +92,11 @@ function holdem(v, b) {
   if (!count) return;
   const equity = total / weight / Math.max(1, pot);
   const edge = equity - l.call / Math.max(1, pot);
-  const pressure = b.style * 0.055 + (b.level ? (position - 0.5) * 0.08 : 0);
+  const usePosition = b.hint ? b.level === 2 : b.level > 0;
+  const pressure =
+    b.style * 0.055 + (usePosition ? (position - 0.5) * 0.08 : 0);
   const facingRaise = v.high > (v.phase === "pre" ? bb : 0);
-  const premium =
-    b.level === 2 && facingRaise ? (me.bet > bb ? 0.17 : 0.08) : 0;
+  const premium = advanced && facingRaise ? (me.bet > bb ? 0.17 : 0.08) : 0;
   let action = { type: "call" };
   if (l.fold && edge + pressure < 0.025 + premium * 0.6)
     action = { type: "fold" };
@@ -104,8 +106,13 @@ function holdem(v, b) {
       1 / (others.length + 1) + [0.22, 0.15, 0.15][b.level] + premium
   ) {
     const ratio = effective / Math.max(1, pot);
-    const size =
-      b.level === 2 ? (ratio < 1.6 ? 1 : equity > 0.76 ? 0.85 : 0.52) : 0.55;
+    const size = advanced
+      ? ratio < 1.6
+        ? 1
+        : equity > 0.76
+          ? 0.85
+          : 0.52
+      : 0.55;
     const to =
       ratio < 1.6 && b.level
         ? effective

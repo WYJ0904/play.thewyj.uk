@@ -10,11 +10,17 @@ const limits = {
   dd: [400, 600, 1600],
   mah: [16, 480, 600],
 };
+const hintLimits = {
+  poker: [12, 32, 96],
+  dd: [300, 450, 1200],
+  mah: [14, 300, 480],
+};
 function decide(
   view,
   {
     difficulty = "normal",
     style = "balanced",
+    hint = false,
     nodes,
     ms = Infinity,
     signal,
@@ -22,16 +28,20 @@ function decide(
 ) {
   const level = levels.indexOf(difficulty),
     bias = styles.indexOf(style) - 1;
-  const max = nodes ?? limits[view.game][level];
+  const requested = nodes ?? limits[view.game][level];
   if (
     level < 0 ||
     bias < -1 ||
-    !Number.isInteger(max) ||
-    max < 0 ||
-    max > 100000 ||
+    typeof hint !== "boolean" ||
+    !Number.isInteger(requested) ||
+    requested < 0 ||
+    requested > 100000 ||
     !(ms >= 0)
   )
     throw RangeError("策略参数");
+  const max = hint
+    ? Math.min(requested, hintLimits[view.game][level])
+    : requested;
   const start = performance.now();
   let used = 0,
     stop = null;
@@ -46,6 +56,7 @@ function decide(
     more() &&
     { mah: riichi, poker: holdem, dd: landlord }[view.game](view, {
       level,
+      hint,
       style: bias,
       step,
       more,

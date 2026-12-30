@@ -12,7 +12,7 @@ function runner(createWorker) {
   }
   function request(view, options = {}, timeout = 1500) {
     if (pending) cancel();
-    const { difficulty, style, nodes, ms, signal } = options;
+    const { difficulty, style, hint, nodes, ms, signal } = options;
     if (!view.legal || signal?.aborted) return Promise.resolve(null);
     const ticket = ++id;
     return new Promise((resolve) => {
@@ -63,7 +63,7 @@ function runner(createWorker) {
         worker.postMessage({
           ticket,
           view,
-          options: { difficulty, style, nodes, ms },
+          options: { difficulty, style, hint, nodes, ms },
         });
       } catch {
         fail();

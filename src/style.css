@@ -150,13 +150,46 @@ header > :is(strong, .brand) {
 .brand {
   gap: 12px;
   font-size: 28px;
-  letter-spacing: 0.06em;
+  white-space: nowrap;
   font-weight: 500;
 }
-.brand svg {
+.brand::before,
+.table-brand::before {
+  content: "";
+  flex: none;
   width: 32px;
   height: 32px;
-  fill: currentColor;
+  background: url(ROUND_LOGO) center / contain no-repeat;
+}
+.table-brand {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 14px;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.table-brand::before {
+  width: 26px;
+  height: 26px;
+}
+@media (max-width: 1080px), (max-height: 540px) {
+  .table-brand {
+    margin-right: 6px;
+    gap: 0;
+    font-size: 0;
+  }
+  .table-brand::before {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (orientation: landscape) and (min-aspect-ratio: 2/1) and (max-height: 540px) {
+  .mah .table-brand {
+    display: flex;
+    margin: 0 0 4px;
+  }
 }
 .nav-link {
   display: flex;
@@ -376,9 +409,19 @@ h1 {
     font-size: 22px;
     gap: 8px;
   }
-  .brand svg {
+  .brand::before {
     width: 28px;
     height: 28px;
+  }
+}
+@media (max-width: 395px) {
+  .brand {
+    gap: 5px;
+    font-size: clamp(15px, 4.6vw, 18px);
+  }
+  .brand::before {
+    width: 22px;
+    height: 22px;
   }
 }
 @media (orientation: portrait) {
@@ -440,7 +483,7 @@ h1 {
   .brand {
     font-size: 22px;
   }
-  .brand svg {
+  .brand::before {
     width: 24px;
     height: 24px;
   }

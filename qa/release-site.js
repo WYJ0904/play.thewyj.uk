@@ -60,6 +60,9 @@ const assets = [
   "/LICENSE-majiang.txt",
 ];
 const routes = ["/mahjong", "/poker", "/landlord", "/help", "/settings"];
+// Only the background guest/XP calls are expected during a solo game.
+// Never write their payloads, credentials or response bodies to evidence.
+const background = ["/api/session", "/api/profile", "/api/settle"];
 const cache = file("/sw.js")
   .toString()
   .match(/const key = "(xianju-[0-9a-f]+)"/)[1];
@@ -192,6 +195,14 @@ async function launch({ mobile = false, offline = false } = {}) {
     const row = { method: r.method(), path: u.pathname, offline: disconnected };
     report.requests.push(row);
     if (
+      !local &&
+      u.origin === base &&
+      !u.search &&
+      r.method() === "POST" &&
+      background.includes(u.pathname)
+    )
+      return;
+    if (
       u.origin !== base ||
       u.search ||
       ![...assets, ...routes].includes(u.pathname) ||
@@ -208,8 +219,13 @@ async function launch({ mobile = false, offline = false } = {}) {
     ),
   );
   context.on("response", (r) => {
-    if (r.status() >= 400)
-      report.errors.push(r.status() + " " + new URL(r.url()).pathname);
+    const pathname = new URL(r.url()).pathname;
+    if (
+      background.includes(pathname) &&
+      (r.fromServiceWorker() || !/no-store/i.test(r.headers()["cache-control"]))
+    )
+      report.errors.push("Private response cache policy: " + pathname);
+    if (r.status() >= 400) report.errors.push(r.status() + " " + pathname);
   });
   page = context.pages()[0];
 }
@@ -271,7 +287,7 @@ async function navigation(route, sw, reload = false) {
   assert.equal(r.url(), base + route);
   assert.equal(row.sw, sw);
   assert.equal(row.sha256, report.assets["/"].sha256);
-  assert.match(await page.title(), /闲局/);
+  assert.equal(await page.title(), "Round 闲局");
   assert.equal(await page.evaluate(() => navigator.onLine), !disconnected);
   const dialog =
     route === "/settings" || route === "/help" ? route.slice(1) : "setup";
@@ -331,6 +347,11 @@ async function direct() {
   await cd.send("Network.setCacheDisabled", { cacheDisabled: true });
   await navigation("/", false);
   await shot("desktop-lobby");
+  assert.equal(await page.locator(".brand").innerText(), "Round 闲局");
+  assert.equal(
+    await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"),
+    "/icon-192.png",
+  );
   report.csp = await page
     .locator('meta[http-equiv="Content-Security-Policy"]')
     .getAttribute("content");
@@ -543,6 +564,7 @@ async function game([id, mode, n, title], replace = false) {
   // Check the visible setup label above as well as the actual table mode.
   const header = page.locator(".table header");
   await visible(".table header strong");
+  await visible(".table header .table-brand");
   assert.ok(
     (mobile && id === "mah"
       ? await header.textContent()

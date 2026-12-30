@@ -1,8 +1,8 @@
-name: Xianju V1
+name: Round 闲局 V1.5
 on:
   pull_request:
   push:
-    branches: [main, "xianju/**"]
+    branches: [main, "xianju/**", "release/v1.5"]
     tags: ["v1.*"]
   workflow_dispatch:
     inputs:
@@ -39,6 +39,22 @@ jobs:
           npm run build
           node qa/verify-release.js > evidence-build.json
           cat evidence-build.json
+      - name: P7 adjudication, privacy, identity, XP and multiple live clients
+        env:
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          node --test --test-concurrency=1 tests/p7/*.js
+          npm install --prefix "$RUNNER_TEMP/p7" --no-audit --no-fund --ignore-scripts wrangler@4.177.0
+          wrangler="$RUNNER_TEMP/p7/node_modules/.bin/wrangler"
+          "$wrangler" deploy --dry-run -c wrangler.api.jsonc --env preview
+          "$wrangler" pages functions build --outdir "$RUNNER_TEMP/functions" --build-output-directory dist
+          node -e "require('fs').writeFileSync('.dev.vars.local','GUEST_KEY='+require('crypto').randomBytes(32).toString('hex'))"
+          "$wrangler" dev -c wrangler.api.jsonc --env local --assets dist --ip 127.0.0.1 --port 8787 --local --log-level warn &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8787/ -o /dev/null
+          node qa/p7-live.js http://127.0.0.1:8787 quick
       - name: P2, P3, P4, integration and P5-R1
         run: |
           node --test --test-concurrency=1 --test-reporter=tap \

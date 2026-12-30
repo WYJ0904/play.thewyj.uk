@@ -116,8 +116,21 @@ async function exercise(browser, origin, viewport) {
       origin ||
       pathToFileURL(path.resolve(__dirname, "../../dist/index.html")).href;
     await p.goto(url);
-    assert.match(await p.title(), /闲局/);
+    assert.equal(await p.title(), "Round 闲局");
     await p.locator(".poster.dd").waitFor();
+    const logo =
+      "data:image/svg+xml;base64," +
+      read("assets/branding/round-logo.svg").toString("base64");
+    assert.equal(await p.locator("link[rel=icon]").getAttribute("href"), logo);
+    const checkBrand = async (selector) => {
+      const mark = p.locator(selector);
+      assert.equal(await mark.textContent(), "Round 闲局");
+      const background = await mark.evaluate(
+        (el) => getComputedStyle(el, "::before").backgroundImage,
+      );
+      assert.equal(background, 'url("' + logo + '")');
+    };
+    await checkBrand(".brand");
     if (hosted) {
       await p.waitForFunction(() => navigator.serviceWorker.controller);
       await context.setOffline(true);
@@ -131,6 +144,7 @@ async function exercise(browser, origin, viewport) {
     await tap("enter", "dd");
     await tap("start", 0);
     await tap("bid", 3);
+    await checkBrand(".table-brand");
     await p.locator(".bottom[aria-busy=false] [data-cmd=hint]").waitFor();
     assert.equal(await p.locator("button.hand").count(), 20);
     const peaks = await p.evaluate(() => window.audioPeaks);
