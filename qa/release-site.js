@@ -255,6 +255,9 @@ async function assetsCheck() {
 
 async function navigation(route, sw, reload = false) {
   const r = await (reload ? page.reload() : page.goto(base + route));
+  // Let Chromium finish loading the manifest and icons before a forced
+  // network refresh. Report every failed or cancelled request.
+  if (!sw) await page.waitForLoadState("networkidle");
   const row = {
     route,
     offline: disconnected,

@@ -351,7 +351,7 @@ test("spoken coverage for every active player, including the human", () => {
     [
       "dd",
       3,
-      "bid rob decline pass bomb rocket noRob bid1 bid2 bid3 pair straight pairs plane",
+      "bid rob decline pass bomb rocket noRob bid1 bid2 bid3 single pair triple triple1 triple2 straight pairs plane plane1 plane2 four1 four2",
     ],
   ]) {
     const active = new Set();

@@ -49,7 +49,7 @@ jobs:
             tests/r1/mah.js tests/r1/cards.js tests/r1/audio.js tests/r1/playback.js \
             tests/integration/offline.js | tee baseline.tap
           grep -Ex '# tests [0-9]+' baseline.tap
-          test "$(awk '/^# pass / {print $3}' baseline.tap)" -ge 139
+          test "$(awk '/^# pass / {print $3}' baseline.tap)" -ge 146
           for key in cancelled fail skipped todo; do grep -Fx "# $key 0" baseline.tap; done
         shell: bash
       - name: Both 300-game smoke suites

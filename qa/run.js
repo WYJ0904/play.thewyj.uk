@@ -48,9 +48,14 @@ const groups = {
   perf: ["latency", "frames", "endurance"],
   record: ["videoMah", "videoPoker", "videoDD"],
   landscape: ["touchMah", "touchPoker", "touchDD"],
+  voices: ["ddVoices"],
   audible: ["soundPoker", "soundDD", "soundMah"],
 };
-groups.full = [...new Set(groups.audible.concat(Object.values(groups).flat()))];
+groups.full = [
+  ...new Set(
+    groups.voices.concat(groups.audible, Object.values(groups).flat()),
+  ),
+];
 groups.instrument = ["instrument"];
 groups.dense = ["dense"];
 groups.isolation = ["privacyAll"];
@@ -145,6 +150,7 @@ const suites = new Set([
 const browsers = new Set([
   ...groups.r1,
   ...groups.audible,
+  ...groups.voices,
   "recovery",
   "restart",
   "safe",
@@ -176,7 +182,7 @@ function verify(key, log, counts) {
         ({
           rules: 35,
           tables: 6,
-          regression: 139,
+          regression: 146,
           lessons: 2,
           matches: 7,
           tournament: 11,
@@ -211,6 +217,15 @@ function verify(key, log, counts) {
       a.equal(cohort.stats.length, 5);
       cohort.rows.forEach((r, i) => a.equal(r.seed, 0x5ac20000 + i));
     }
+  }
+  if (key === "ddVoices") {
+    const v = json("dd-voices/report");
+    a.equal(v.head, report.head);
+    a.equal(v.html, report.html);
+    a.equal(v.status, "PASS");
+    a.equal(v.matrix.length, 66);
+    a.equal(v.captures.length, 5);
+    a.deepEqual(v.errors, []);
   }
   if (key === "restart") {
     const restart = json("restart");
@@ -300,6 +315,7 @@ function run(key) {
   const file =
     {
       build: "build.js",
+      ddVoices: "qa/dd-voices.js",
       lessons: "tests/r1/lessons.js",
       persistenceBuild: "tests/p4/build.js",
       persistence: "tests/p4/browser.js",
@@ -339,6 +355,7 @@ function run(key) {
         ? [path.resolve(dir, "tests/r1/films.js"), audible, "--deliver"]
         : [path.resolve(dir, file)]),
     ...(video ? [video] : []),
+    ...(key === "ddVoices" ? ["evidence/dd-voices"] : []),
   ];
   const start = Date.now(),
     row = { key, args, status: "FAIL" };

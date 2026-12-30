@@ -87,13 +87,16 @@ function listenToPage() {
       began = clock();
       firstSample = this.context.currentTime;
     }
+    const now = this.context.currentTime;
+    const scheduledGap = Math.max(0, (args[0] || 0) - now);
     sources.push({
+      scheduledGap,
       buffer: buffers.get(this.buffer),
       loop: this.loop,
       offset: args[1] || 0,
       duration: args[2],
-      clock: clock(),
-      time: this.context.currentTime - firstSample,
+      clock: clock() + scheduledGap,
+      time: now + scheduledGap - firstSample,
     });
     return start.apply(this, args);
   };

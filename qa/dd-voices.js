@@ -345,7 +345,8 @@ async function openTap() {
         const status = await player.play(steps[i], []);
         if (status !== "finished") throw Error(status);
         calls.push({ at, end: ctx.currentTime });
-        if (i + 1 < list.length) await wait(480);
+        // The human seat may respond immediately. Only automated seats get the standard delay.
+        if (i + 1 < list.length && list[i + 1].actor !== 0) await wait(480);
       } else {
         const ok = audio.cue(r.cues[0], "normal");
         calls.push({ at, ok: !!ok });

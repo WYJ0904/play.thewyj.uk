@@ -96,6 +96,7 @@ async function record(browser, [name, id, mode, motion], attempt) {
     mode,
     motion,
     attempt,
+    opponentDelay: id === "mah" ? 120 : 480,
     options,
     chromium: browser.version(),
     html: "dist/index.html",
@@ -249,7 +250,7 @@ async function record(browser, [name, id, mode, motion], attempt) {
     await delay(900);
     await click("settings");
     await delay(400);
-    await click("speed", 120);
+    await click("speed", report.opponentDelay);
     await click("motion", motion);
     await delay(530);
     assert.equal(await page.locator("dialog[open] [data-volume]").count(), 3);
