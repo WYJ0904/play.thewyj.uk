@@ -50,7 +50,7 @@ const groups = {
   landscape: ["touchMah", "touchPoker", "touchDD"],
   audible: ["soundPoker", "soundDD", "soundMah"],
 };
-groups.full = [...new Set(Object.values(groups).flat())];
+groups.full = [...new Set(groups.audible.concat(Object.values(groups).flat()))];
 groups.instrument = ["instrument"];
 groups.dense = ["dense"];
 groups.isolation = ["privacyAll"];
@@ -176,7 +176,7 @@ function verify(key, log, counts) {
         ({
           rules: 35,
           tables: 6,
-          regression: 135,
+          regression: 139,
           lessons: 2,
           matches: 7,
           tournament: 11,

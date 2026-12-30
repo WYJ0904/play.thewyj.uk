@@ -100,6 +100,14 @@ async function uiFaults(run) {
     await p.reload();
     await tap("settings");
     await tap("migrate");
+    // IndexedDB commits asynchronously. Read the result after the settings panel is replaced.
+    await p
+      .locator('dialog[open] [data-cmd="migrate"]')
+      .waitFor({ state: "detached" });
+    await p
+      .locator("dialog[open]")
+      .getByText("提示", { exact: true })
+      .waitFor();
     row.message = await p.locator("dialog[open]").innerText();
     a.match(row.message, /已导入旧版设置/);
     await tap("close");
@@ -118,6 +126,14 @@ async function uiFaults(run) {
       "false",
     );
     await tap("migrate");
+    // IndexedDB commits asynchronously. Read the result after the settings panel is replaced.
+    await p
+      .locator('dialog[open] [data-cmd="migrate"]')
+      .waitFor({ state: "detached" });
+    await p
+      .locator("dialog[open]")
+      .getByText("提示", { exact: true })
+      .waitFor();
     a.match(
       await p.locator("dialog[open]").innerText(),
       /已有新版设置，未覆盖/,
