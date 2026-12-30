@@ -55,6 +55,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           curl --fail --silent --show-error --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8787/ -o /dev/null
           node qa/p7-live.js http://127.0.0.1:8787 quick
+          node qa/p7-reconnect.js
       - name: P2, P3, P4, integration and P5-R1
         run: |
           node --test --test-concurrency=1 --test-reporter=tap \

@@ -626,7 +626,66 @@ async function host() {
   await b.leave();
   return { transferred: true, filled: 2 };
 }
+// Only isolated test accounts: four full matches of minimum raises against
+// folds. Never set the difficulty, XP, ratings or card stream from the test.
+async function dynamic() {
+  const pair = await Promise.all([guest(), guest()]);
+  const [a, b] = pair;
+  const sampleCounts = [];
+  for (let k = 1; k <= 4; k++) {
+    const { room } = await a.api("match", cash);
+    await a.connect(room);
+    check((await b.api("match", cash)).room === room, "dynamic queue");
+    await b.connect(room);
+    await a.state(playing);
+    if (!playing(b.last)) await b.state(playing);
+    while (a.last.status !== "finished") {
+      const rev = a.last.revision;
+      const c = pair.find((p) => p.last.view.legal);
+      if (c) {
+        const l = c.last.view.legal;
+        const action =
+          c === a ? { type: "raise", arg: l.min } : { type: "fold" };
+        check(!errorFor(c.last.view, action), "dynamic action");
+        c.send(c.command("act", { action }));
+      }
+      await Promise.all(pair.map((p) => p.state((x) => x.revision > rev)));
+    }
+    await Promise.all(
+      pair.map(async (p) => {
+        await p.take("credit");
+        await p.leave();
+        const profile = (await p.api("profile")).profile;
+        check(
+          profile.samples.poker.length === k &&
+            profile.samples.poker.at(-1) === Number(p === a),
+          "sample history",
+        );
+      }),
+    );
+    sampleCounts.push(k);
+  }
+  const tiers = await Promise.all(
+    pair.map(async (p, i) => {
+      const { room } = await p.api("match", { ...cash, n: 3 + i });
+      await p.connect(room);
+      await p.state(playing, 35000);
+      const tier = i ? "easy" : "hard";
+      check(
+        p.last.members
+          .slice(1)
+          .every((m) => m.kind === "bot" && m.difficulty === tier),
+        "dynamic tier",
+      );
+      if (p.last.view.legal) await hint(p);
+      await p.leave();
+      return tier;
+    }),
+  );
+  return { sampleCounts, tiers, completedHands: 40 };
+}
 const cases = {
+  dynamic,
   disconnect,
   host,
   dd: () => game(dd),
@@ -637,7 +696,7 @@ const cases = {
   timeout,
 };
 const groups = {
-  all: Object.keys(cases).filter((k) => k !== "disconnect"),
+  all: Object.keys(cases).filter((k) => k !== "disconnect" && k !== "dynamic"),
   quick: ["dd", "full"],
   public: ["full", "fill"],
 };

@@ -70,7 +70,7 @@ let db,
 let tableUI;
 const sync = createSync(() => networkLobby.update());
 const net = createClient(sync, {
-  state(p, animate) {
+  state(p, animate, restored) {
     if (p.status === "waiting") {
       networkLobby.room(p);
       return;
@@ -103,7 +103,10 @@ const net = createClient(sync, {
     );
     if (same) {
       tableUI?.update(p);
-      if (!locked) {
+      // A reconnect may have lost an in-flight command before it reached
+      // the referee. Never replay it, unlock only the authoritative turn.
+      if (restored) epoch++;
+      if (!locked || restored) {
         decorate(g, current);
         redraw();
       }
@@ -116,6 +119,7 @@ const net = createClient(sync, {
     epoch++;
     for (const e of projected.events) e.matchId = p.matchId;
     display(projected.events, p.status === "finished").catch(fault);
+    if (p.status === "finished") setTimeout(sync.refresh, 1800);
   },
   away() {
     tableUI?.connection(false);
@@ -238,6 +242,7 @@ function leave() {
   if (current?.online) {
     net.exit();
     sync.refresh();
+    if (current.packet?.status === "finished") setTimeout(sync.refresh, 2500);
   }
   course?.destroy();
   course = coach = null;

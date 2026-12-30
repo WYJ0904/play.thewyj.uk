@@ -76,8 +76,21 @@ const modes = [
 ];
 let base, context, page, profile, server, disconnected;
 async function setOffline(value) {
+  // A real online event starts an asynchronous account reconciliation.
+  // Let it finish before the test deliberately navigates away or uninstalls.
+  const response =
+    !local &&
+    !value &&
+    page.waitForResponse(
+      (r) =>
+        background.includes(new URL(r.url()).pathname) && r.status() === 200,
+    );
   await context.setOffline(value);
   disconnected = value;
+  if (response) {
+    await (await response).finished();
+    await page.waitForLoadState("networkidle");
+  }
 }
 
 function observe() {
@@ -273,7 +286,8 @@ async function navigation(route, sw, reload = false) {
   const r = await (reload ? page.reload() : page.goto(base + route));
   // Let Chromium finish loading the manifest and icons before a forced
   // network refresh. Report every failed or cancelled request.
-  if (!sw) await page.waitForLoadState("networkidle");
+  if (!sw || (!local && !disconnected))
+    await page.waitForLoadState("networkidle");
   const row = {
     route,
     offline: disconnected,
@@ -409,6 +423,7 @@ async function install() {
     );
     await shot("installed");
     assert.equal(report.pwa.standalone, true);
+    await page.waitForLoadState("networkidle");
     await setOffline(true);
     await navigation("/", true, true);
     report.pwa.offlineReload = true;
@@ -420,6 +435,7 @@ async function install() {
     await cdp.detach();
   }
   await page.bringToFront();
+  await page.waitForLoadState("networkidle");
   save();
 }
 

@@ -97,8 +97,9 @@ function createClient(sync, handlers) {
             p.view &&
             ((!previous?.view && p.revision === 0) ||
               p.revision === previous?.revision + 1);
+          const restored = resumed;
           resumed = false;
-          handlers.state(p, animate);
+          handlers.state(p, animate, restored);
         }
       }
     };

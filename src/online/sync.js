@@ -119,7 +119,8 @@ function failure(code) {
 }
 
 function createSync(onChange = () => {}) {
-  let profile = cached(),
+  let rerun = false,
+    profile = cached(),
     authenticated = false,
     active,
     timer,
@@ -253,7 +254,10 @@ function createSync(onChange = () => {}) {
 
   function sync(refresh) {
     if (!online() || !navigator.onLine) return Promise.resolve();
-    if (active) return active;
+    if (active) {
+      rerun = true;
+      return active;
+    }
     clearTimeout(timer);
     active = (async () => {
       await exclusive(async () => {
@@ -269,6 +273,10 @@ function createSync(onChange = () => {}) {
       })
       .finally(() => {
         active = null;
+        if (rerun) {
+          rerun = false;
+          schedule(1);
+        }
       });
     return active;
   }
