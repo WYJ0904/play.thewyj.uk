@@ -101,8 +101,15 @@ function presenter({
     }
     while (r.cue < r.cues.length && r.cues[r.cue].at <= elapsed) {
       const c = r.cues[r.cue++];
-      if (!replay && (elapsed - c.at) * speeds[speed] < 100)
-        audio?.cue(c, speed);
+      if (replay) continue;
+      // Even the shortest normal Pass is 160 ms. Reserve a frame before
+      // it ends, and subtract all time already spent drawing this step.
+      const handoff =
+        c.channel === "voice" && speed === "normal" && game !== "mah";
+      const age = handoff
+        ? clock.now() - r.origin - c.at
+        : (elapsed - c.at) * speeds[speed];
+      if (age < 100) audio?.cue(c, speed, handoff ? 140 - age : 0);
     }
     if (elapsed >= r.end) finish("finished");
     else r.frame = clock.frame(() => tick(r));

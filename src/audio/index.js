@@ -21,6 +21,7 @@ function mixer({
   let ctx,
     speech = [],
     voice,
+    voiceEnd = 0,
     music,
     paused = false,
     enabled = false,
@@ -72,9 +73,14 @@ function mixer({
         music = null;
       } else bed();
     }
-    if (!levels[key])
+    if (!levels[key]) {
       for (const entry of active)
         if (entry.channel === key) entry.source.stop();
+      if (key === "voice" && voice) {
+        voice = null;
+        volume("music");
+      }
+    }
     if (persist) {
       try {
         localStorage.setItem(storageKey, JSON.stringify(levels));
@@ -166,7 +172,7 @@ function mixer({
       return false;
     }
   }
-  function cue(event, speed) {
+  function cue(event, speed, windowMs = 0) {
     const { channel, name, sample = name } = event;
     if (!enabled || paused || ctx?.state !== "running" || !levels[channel])
       return;
@@ -179,10 +185,17 @@ function mixer({
         : sample === "draw" || sample === "deal"
           ? 0.085
           : 0.052;
-    let buffer = buffers.clips,
+    let when = now,
+      buffer = buffers.clips,
       slice = clips[name];
     if (channel === "voice") {
-      if (voice) return;
+      if (voice) {
+        // onended runs on the main thread and may lag behind the rendered
+        // audio. Join complete slices on the audio clock, never by a timer.
+        if (speed !== "normal" || !["dd", "poker"].includes(event.game)) return;
+        if (voiceEnd > now + windowMs / 1000) return;
+        when = Math.max(now, voiceEnd);
+      }
       if (packs) {
         const ref = voiceClip(event);
         if (!ref) return;
@@ -216,11 +229,12 @@ function mixer({
       }
     };
     const [offset, length] = slice;
-    source.start(now, offset, length);
+    source.start(when, offset, length);
     active.add(entry);
     if (channel === "fx") seen.set(sample, now);
     if (channel === "voice") {
       voice = source;
+      voiceEnd = when + length;
       volume("music");
     }
     return true;
