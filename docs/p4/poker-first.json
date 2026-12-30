@@ -1,0 +1,69 @@
+{
+  "game": "poker",
+  "node": "v24.18.1",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics        ",
+  "samples": 252,
+  "hands": 1008,
+  "draws": 0,
+  "decisions": 11214,
+  "examples": 155,
+  "levelDiff": 68,
+  "styleDiff": 81,
+  "metrics": [
+    {
+      "difficulty": "easy",
+      "seats": [
+        336,
+        336,
+        336,
+        336
+      ],
+      "plays": 1344,
+      "wins": 335,
+      "net": 15320,
+      "count": 3703,
+      "p50": 0.1123,
+      "p95": 0.2204,
+      "p99": 0.3286,
+      "max": 0.5089,
+      "over50": 0
+    },
+    {
+      "difficulty": "normal",
+      "seats": [
+        336,
+        336,
+        336,
+        336
+      ],
+      "plays": 1344,
+      "wins": 350,
+      "net": -938,
+      "count": 3811,
+      "p50": 0.3209,
+      "p95": 0.5712,
+      "p99": 0.7433,
+      "max": 3.6696,
+      "over50": 0
+    },
+    {
+      "difficulty": "hard",
+      "seats": [
+        336,
+        336,
+        336,
+        336
+      ],
+      "plays": 1344,
+      "wins": 348,
+      "net": -14382,
+      "count": 3700,
+      "p50": 0.8376,
+      "p95": 1.4326,
+      "p99": 1.7738,
+      "max": 2.2833,
+      "over50": 0
+    }
+  ],
+  "elapsedMs": 6011
+}

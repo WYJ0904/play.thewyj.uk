@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -168 240 336" preserveAspectRatio="none">
+  <defs>
+    <path id="shield" d="M0 -94C-12 -66 -68 -40 -68 7C-68 43 -33 65 -7 42Q-12 70 -33 83H33Q12 70 7 42C33 65 68 43 68 7C68 -40 12 -66 0 -94Z"/>
+    <g id="leaf">
+      <path d="M-2 -66C-9 -37 -55 -33 -53 7C-53 31 -28 38 -21 22C-16 8 -34 4 -38 14C-42 24 -26 25 -31 17M-11 -37C-35 -18 -40 -12 -40 0M-9 -25C-25 -7 -30 -4 -31 5M-10 40Q-39 57 -54 29"/>
+      <path fill="#fffefa" d="M0 -47C-2 -9 -37 -4 0 31C37 -4 2 -9 0 -47Z"/>
+    </g>
+  </defs>
+  <use href="#shield" fill="#101923"/>
+  <g stroke="#fffefa" stroke-width="1.8" fill="none">
+    <use href="#shield" transform="scale(.92)"/>
+    <use href="#leaf"/><use href="#leaf" transform="scale(-1 1)"/>
+    <path d="M0 41Q-2 62 -17 75L17 75Q2 62 0 41Z"/>
+  </g>
+  <path fill="#101923" d="M0 -23C-7 -7 -17 0 -7 9Q0 13 0 6Q0 13 7 9C17 0 7 -7 0 -23M0 5L-6 17H6Z"/>
+  <path fill="#101923" d="M0 -132L6 -122L0 -112L-6 -122Z M0 108L6 118L0 128L-6 118Z"/>
+  <path d="M-47 -121H-12M47 -121H12M-47 118H-12M47 118H12" stroke-width="2.2" stroke="#101923"/>
+</svg>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>闲局 · P3 动作回放</title>
+  <style>
+    /*CSS*/
+  </style>
+  <main>
+    <header>
+      <h1>
+        <svg
+          width="30"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <rect
+            x="9"
+            y="3"
+            width="19"
+            height="25"
+            rx="3"
+            transform="rotate(13 18 15)"
+          />
+          <rect x="3" y="6" width="18" height="24" rx="3" fill="currentColor" />
+          <path d="M12 12 16 18 12 24 8 18Z" fill="#f8f5ed" /></svg
+        >闲局
+      </h1>
+      <nav aria-label="选择游戏">
+        <button value="mah">立直麻将</button
+        ><button value="poker">德州扑克</button
+        ><button value="dd">斗地主</button>
+      </nav>
+      <button id="mixer" aria-expanded="false" aria-controls="sound">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M3 9H7L13 4V20L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"
+          /></svg
+        >声音
+      </button>
+      <section id="sound" hidden>
+        <label
+          >实体音效<input
+            type="range"
+            min="0"
+            max="100"
+            data-key="fx" /><output></output
+        ></label>
+        <label
+          >动作播报<input
+            type="range"
+            min="0"
+            max="100"
+            data-key="voice" /><output></output
+        ></label>
+        <label
+          >轻音乐<input
+            type="range"
+            min="0"
+            max="100"
+            data-key="music" /><output></output
+        ></label>
+        <small>播报为 AI 合成语音，音量调至 0 即关闭。</small>
+      </section>
+    </header>
+    <div id="frame">
+      <div id="stage">
+        <div id="cloth"></div>
+        <div id="mark"></div>
+        <div id="pieces"></div>
+      </div>
+    </div>
+    <footer>
+      <div id="seek"><i></i></div>
+      <div id="bar">
+        <button id="play" aria-label="播放">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M6 3L21 12L6 21Z" />
+          </svg>
+        </button>
+        <button id="reset" title="从头播放" aria-label="从头播放">
+          <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M4 4V10H10M4.5 10a8 8 0 1 1 1 7" />
+          </svg>
+        </button>
+        <div id="chapter">
+          <span></span><strong></strong
+          ><select aria-label="定位动作"></select>
+        </div>
+        <div id="speed" aria-label="动画速度">
+          <button value="normal">正常</button><button value="fast">快速</button
+          ><button value="off">关闭</button>
+        </div>
+      </div>
+      <div id="meta">
+        <span>P3 动作演示　·　固定事件与模拟坐标　·　含独立结算示例</span
+        ><span id="notice">AI 合成播报</span>
+      </div>
+    </footer>
+  </main>
+  <script>
+    /*JS*/
+  </script>
+</html>

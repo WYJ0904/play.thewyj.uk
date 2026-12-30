@@ -1,0 +1,124 @@
+dialog[data-page="replay"] {
+  width: min(94vw, 920px);
+}
+dialog[data-page="records"],
+dialog[data-page="stats"] {
+  width: min(94vw, 760px);
+}
+.review-head,
+.review-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.review-nav input {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+dialog .review-nav button,
+dialog .review-head button {
+  padding-inline: 12px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.review-nav button:disabled {
+  opacity: 0.45;
+}
+.review-event {
+  border-block: 1px solid var(--rule);
+  padding: 12px 0;
+  font-size: 16px;
+}
+.review-event b {
+  color: var(--link);
+}
+.review-board,
+.review-seat {
+  --t: clamp(22px, 3vw, 28px);
+  --c: clamp(24px, 3.5vw, 38px);
+  padding: 16px 0;
+}
+.review-seat {
+  border-top: 1px solid var(--rule);
+}
+.review-board {
+  text-align: center;
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.review-seat .reveal,
+.review-seat .mini,
+.review-board .mini {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  margin: 8px 0;
+  align-items: center;
+}
+.review-seat .mini,
+.review-board .mini {
+  --c: clamp(27px, 4vw, 40px);
+}
+.review-seat .mini {
+  justify-content: start;
+}
+.review-seat small,
+.stat-line small,
+dialog[data-page="records"] small {
+  color: var(--muted);
+  font-size: 14px;
+}
+dialog[data-page="records"] .line button {
+  flex: none;
+}
+dialog .record-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+dialog .record-nav button {
+  padding-right: 0;
+}
+dialog .record-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+dialog .stat-line {
+  line-height: 1.6;
+}
+@media (max-width: 620px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+  .review-head .segment button,
+  dialog .review-head button,
+  dialog .review-nav button {
+    font-size: 14px;
+    padding-inline: 6px;
+    min-width: 44px;
+  }
+  dialog .record-title {
+    font-size: 16px;
+  }
+  .review-seat {
+    font-size: 15px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .review-head,
+  .review-nav {
+    margin: 4px 0;
+  }
+  .review-board,
+  .review-seat,
+  .review-event {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+}

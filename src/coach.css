@@ -1,0 +1,51 @@
+.table[data-practice] > header .coach {
+  color: #fff;
+  display: block;
+  flex: 1;
+  font-weight: 400;
+  font-size: clamp(13px, 1.2vw, 17px);
+  line-height: 1.25;
+  min-width: 0;
+  white-space: normal;
+  padding: 0 6px;
+}
+.table[data-practice] [data-suggested] {
+  outline: 3px solid #53b1ff;
+  outline-offset: 2px;
+}
+.table[data-practice] button.piece[data-suggested] {
+  outline-offset: -2px;
+  z-index: 99 !important;
+}
+.table[data-practice] button.piece[data-suggested]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #0070d1;
+}
+@media (max-width: 840px) {
+  .table[data-practice] > header strong {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .table[data-practice] > header {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .table[data-practice] {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .table[data-practice] > header .coach {
+    order: 10;
+    flex-basis: 100%;
+    padding: 6px 10px;
+  }
+}
+
+.table.mah[data-practice] > header {
+  background: #000;
+}
+.table[data-practice] > header .coach {
+  text-align: left;
+}

@@ -1,0 +1,3 @@
+{"game":"mah","chromium":"159.0.8154.6","frames":1750,"sources":58,"length":18.6,"offset":0.38000011444091797,"rate":0.9955302632928307,"unique":547,"folder":"evidence/p3/mah-fuyVAH","errors":[]}
+{"game":"poker","chromium":"159.0.8154.6","frames":1814,"sources":55,"length":18.786,"offset":0.38000011444091797,"rate":0.9969782157488067,"unique":566,"folder":"evidence/p3/poker-eFLs5H","errors":[]}
+{"game":"dd","chromium":"159.0.8154.6","frames":2337,"sources":71,"length":24.36,"offset":0.38000011444091797,"rate":0.9965134258369831,"unique":734,"folder":"evidence/p3/dd-IVDC5P","errors":[]}

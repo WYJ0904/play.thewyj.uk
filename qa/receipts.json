@@ -1,0 +1,390 @@
+{
+  "root": "evidence/p5/",
+  "records": [
+    {
+      "dir": "2026-12-30T03-07-57-067Z-base",
+      "head": "592c6aeddf7e7e6a351bd3979b1bbfc4eaa05070",
+      "steps": [
+        {
+          "key": "rules",
+          "status": "PASS",
+          "tests": {
+            "tests": 35,
+            "pass": 35,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "tables",
+          "status": "PASS",
+          "tests": {
+            "tests": 6,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "handoff",
+          "status": "PASS"
+        },
+        {
+          "key": "smoke",
+          "status": "PASS"
+        },
+        {
+          "key": "cases",
+          "status": "FAIL",
+          "tests": {
+            "tests": 24,
+            "pass": 19,
+            "fail": 5,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "oracle",
+          "status": "PASS",
+          "tests": {
+            "tests": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "privacy",
+          "status": "FAIL",
+          "tests": {
+            "tests": 14,
+            "pass": 11,
+            "fail": 3,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "worker",
+          "status": "PASS",
+          "tests": {
+            "tests": 2,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "key": "statistics",
+          "status": "PASS",
+          "tests": {
+            "tests": 2,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ],
+      "cases": {},
+      "sha256": {
+        "cases.log": "8bb8219c3a5174b55041735c7cf01bcb01df3ecd8e0f158534668a5e44c85c88",
+        "handoff.log": "ba254e7f96046a453197653d4d50b51c642965c2c8441dda15032711cdafb5a8",
+        "oracle.log": "a989a639d7ae3962322114d04bd16de1c868eed5f8fdfdf75904bd2a8e488122",
+        "privacy.log": "b51ac163ab913467003193cfed8135c8f72fed54b1408d5097bd646b28f42569",
+        "rules.log": "1d82d1065bebe0b3b94dca67c2e7bbdb7e5dcc748a860a211503ada6333d71ea",
+        "smoke.log": "785d4171fc90b3f248634b425fe446ba272ef58181b612132db1a68da2577fbd",
+        "statistics.log": "ffc867a2a1d917564772c26be353393e288d0f2536733a180cea2d01b9eec86a",
+        "summary.json": "cc6cdf407884e42f78379e16f55bc19f1c5e3cd9bd8ecfbf256c30f110e384ad",
+        "tables.log": "359cf7366dabfc0f24a1728ab1b88911f9f77b0e67b3cb171842e8142fcd007b",
+        "worker.log": "e424d5d9b0b1d3ea5de40eb19a6b9b66991559f44229e84f56349851bfcdbff0"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-06-13-561Z-isolation",
+      "head": "592c6aeddf7e7e6a351bd3979b1bbfc4eaa05070",
+      "steps": [
+        {
+          "key": "privacyAll",
+          "status": "FAIL"
+        }
+      ],
+      "cases": {},
+      "sha256": {
+        "privacyAll.log": "211a32357ce0a386c9649d47cd598eb1819e7c5a8d33e3a8a103b90723f7f834",
+        "summary.json": "a39ba91210eb04cde38adc4233abcbe317bd1e1fb30f60a6beb05d922a72975a"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-05-43-433Z-behavior",
+      "head": "592c6aeddf7e7e6a351bd3979b1bbfc4eaa05070",
+      "steps": [
+        {
+          "key": "behavior",
+          "status": "PENDING"
+        }
+      ],
+      "cases": {},
+      "sha256": {
+        "behavior.log": "768e324bad83c9c8a23b442d0cbc7c8b16cd2a81bf155fbeb2aa9ef2915d649e",
+        "summary.json": "644e9814c5b3554aef7566232cf1afdc97fa46d784674044e69d1b6898c24680",
+        "evidence/behavior.json": "53607855500762d8f94a4602f8c94e363389a17e1d3c1ae3c4057db236edb0b6"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-07-56-450Z-contracts",
+      "head": "592c6aeddf7e7e6a351bd3979b1bbfc4eaa05070",
+      "steps": [
+        {
+          "key": "contracts",
+          "status": "PENDING",
+          "tests": {
+            "tests": 1,
+            "pass": 0,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 1,
+            "todo": 0
+          }
+        }
+      ],
+      "cases": {},
+      "sha256": {
+        "contracts.log": "9b7ace628194c8576a7db517158d000494699b481156c936ab983338700c8d7d",
+        "summary.json": "ade6f70ba7c95c7dbf80d09acb924c07fb3af198d5c4b5b25f833fe4ef4c3ce7"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-12-29-558Z-visual",
+      "head": "b43ec6d0a57c0f4dc58add401c53c3ed64e4c91a",
+      "html": "8ed7949863932290420fc5e34008af87026552b1fd38c72522b28febfcdb3d96",
+      "steps": [
+        {
+          "key": "build",
+          "status": "PASS"
+        },
+        {
+          "key": "visual",
+          "status": "FAIL"
+        }
+      ],
+      "cases": {
+        "evidence/visual.json": {
+          "mah-1440x900": "PASS",
+          "poker-1440x900": "PASS",
+          "dd-1440x900": "PASS",
+          "mah-412x892": "PENDING",
+          "poker-412x892": "PENDING",
+          "dd-412x892": "PENDING",
+          "mah-667x375": "PASS",
+          "poker-667x375": "PASS",
+          "dd-667x375": "PASS",
+          "mah-740x360": "PASS",
+          "poker-740x360": "PASS",
+          "dd-740x360": "PASS",
+          "mah-844x390": "PASS",
+          "poker-844x390": "PASS",
+          "dd-844x390": "PASS",
+          "mah-892x412": "PASS",
+          "poker-892x412": "PASS",
+          "dd-892x412": "PASS",
+          "mah-1280x720": "PASS",
+          "poker-1280x720": "PASS",
+          "dd-1280x720": "FAIL"
+        }
+      },
+      "sha256": {
+        "build.log": "dbb92ea6ba3660ec848fd663ce187c82b02a7c34164d9fa578b265f7bfc6bea3",
+        "summary.json": "c9f75479fa8ae2b81862418468c150314b857aed26dd9427265304ca7f321352",
+        "visual.log": "6340bdcddc8dd898de19438bc119c58618750d6b09e01479da4093b39d142746",
+        "evidence/dd-1280x720-table.png": "24c232e9e5ccdbdbd7ab85b19502fe357411fedd4e26b558f3255b0565220464",
+        "evidence/dd-1440x900-table.png": "c29a898327bbb1d593cb47b1d6fd05320c46a6e4547515f8196c7d6d41fcde3d",
+        "evidence/dd-412x892-table.png": "5a5915cbe11110deba631427f9d37f06f021f69fc1435ed1d4864d44363270e2",
+        "evidence/dd-667x375-table.png": "bcc476c610e310b388ddf5577aa99410f11239dbb847f0da850c63c75f96ad98",
+        "evidence/dd-740x360-table.png": "696f9b15d0e702237010256a324f70faea50a66c61042732c452ec491487bf6c",
+        "evidence/dd-844x390-table.png": "e985f31e9b7161b7aa20816fa2ae1be2b2da1997d30ae5bdcac8763846dc2559",
+        "evidence/dd-892x412-table.png": "08bd05bf37bfb14bbf4d0abdcf0f28d3a9e996c1e8821b2a9ce6e7a9898f357a",
+        "evidence/mah-1280x720-table.png": "8f9cc12cc3f58877b0de68700b59c293d2086ae8cbf7e37012d7779e9dcc8a75",
+        "evidence/mah-1440x900-table.png": "ab46614cca73c5d5189c128dae0f55879f4f4bbf0ebd7af290aec08cfa6290f1",
+        "evidence/mah-412x892-table.png": "cbe8a4fa1f076d8a044f548321d24c15abdf10ec6c81d5474a873ba2bf37b7ec",
+        "evidence/mah-667x375-table.png": "da3b308885b42554778d7fa9ffc3637e1122465dd9496f76a619d0640915f5b7",
+        "evidence/mah-740x360-table.png": "17a991d11a721c1da67b2b40dc020409fd42ee274ca8f522270f2e015cc2dbbf",
+        "evidence/mah-844x390-table.png": "dd043de5efd0e54917758c1dd5a745216f169709ef12cd0e206835c2da6dce93",
+        "evidence/mah-892x412-table.png": "57d0e9449bf4fa68f42ea8baa8d3eb73e9981adb1356c3567b2cce69c2922e63",
+        "evidence/poker-1280x720-pots.png": "c300e892812bd59f298cfaad729774da8eeb144437d3b2d6cdf9405480a32a48",
+        "evidence/poker-1280x720-table.png": "2e321a0aa72810a2e3b59aa811d2c8636c8d20a438877588f128c32cdef8b886",
+        "evidence/poker-1440x900-pots.png": "3fe5ad1f150cfc6d0c56ddca7867908087b0993d59fa32d9a61007105bbf4f41",
+        "evidence/poker-1440x900-table.png": "485336556ff6b2d102e42e034795e5d5831178efac04d27af89016fe0b4f214c",
+        "evidence/poker-412x892-pots.png": "fa9f38311d400a43e46c2a3f0a9107395044fdd02dd51071cc756b83d03e8390",
+        "evidence/poker-412x892-table.png": "74a6f33acc8dba1afb22db5f35a22332a3b09101f42e0bdc0678b84b5fad218a",
+        "evidence/poker-667x375-pots.png": "8ffc20050f7de609ce9289466059094d20f965dabf55699efc57a420c0bd36c3",
+        "evidence/poker-667x375-table.png": "4bba5792c4fdbc4499f5d6d3bc2916c9bd97092999ee476a71c8c955701dbb5b",
+        "evidence/poker-740x360-pots.png": "2a3c35eb789baf9a569f4b59484572e9c42ba8bc88a6f3bb07668893ef5ae4cf",
+        "evidence/poker-740x360-table.png": "41252cfe17f0fdd7601a90e0a8c78b9e5fb8bf37eff673b2cf579606166cca30",
+        "evidence/poker-844x390-pots.png": "f0e9681c63fa2019c1f17ed4d801a9cc50f2e922d2dd9b2a037646bcab99ded4",
+        "evidence/poker-844x390-table.png": "2284fbb8980c7954c206da920ed8b22c0bf40bb719c0cfaa029b60f04eb4cdaa",
+        "evidence/poker-892x412-pots.png": "c5499c9ddeec4e9437c176c71dbe812ed8fc942010de670018023b100416731f",
+        "evidence/poker-892x412-table.png": "32a3cd8e405f145c09fa0b8f90d36d0aeea6e0a4b313b2a32157822f8fea168e",
+        "evidence/visual-dd-1280x720-error.png": "24c232e9e5ccdbdbd7ab85b19502fe357411fedd4e26b558f3255b0565220464",
+        "evidence/visual.json": "8d2b2b5120e64d08eb69f977ce1e1aa6a26e0dae54d8e298a328889a9137a5e8"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-13-11-542Z-probe",
+      "head": "b43ec6d0a57c0f4dc58add401c53c3ed64e4c91a",
+      "html": "8ed7949863932290420fc5e34008af87026552b1fd38c72522b28febfcdb3d96",
+      "steps": [
+        {
+          "key": "build",
+          "status": "PASS"
+        },
+        {
+          "key": "motion",
+          "status": "FAIL"
+        },
+        {
+          "key": "fault",
+          "status": "FAIL"
+        },
+        {
+          "key": "offline",
+          "status": "FAIL"
+        },
+        {
+          "key": "instrument",
+          "status": "PASS"
+        }
+      ],
+      "cases": {
+        "evidence/fault.json": {
+          "cancel": "PASS",
+          "timeout": "PASS",
+          "invalid": "FAIL"
+        },
+        "evidence/instrument.json": {
+          "canary": "PASS",
+          "sampling": "PASS"
+        },
+        "evidence/motion.json": {
+          "mah": "FAIL",
+          "poker": "FAIL",
+          "dd": "FAIL"
+        },
+        "evidence/offline.json": {
+          "reload": "PASS",
+          "upgrade": "FAIL"
+        }
+      },
+      "sha256": {
+        "build.log": "dbb92ea6ba3660ec848fd663ce187c82b02a7c34164d9fa578b265f7bfc6bea3",
+        "fault.log": "fd9e70c67c08d95d2fd7038c796ff634c718b343621315dc9c9491083a1427cd",
+        "instrument.log": "cd4efcfdfb23d624ab189840af46b1fc569b53857f967e910c1e7cfc9bd6e86e",
+        "motion.log": "fedd66aeddd07c6b7cc0c92131e71558de81bc0148eededc3194c7616d8fe2fd",
+        "offline.log": "95195a64049cd498a210a134e8a7efc013f8be5e5cae40897ed87e0d91504c2c",
+        "summary.json": "7d6f658d3513bbf2812832c71908c4d4357f69955836fa1da051422e6e5e7846",
+        "evidence/fault-invalid-error.png": "8070ba82d0636e9e95a9171b942060b476cda978d091932a6998e5be6a47c52c",
+        "evidence/fault.json": "7b3803b6e37d5c80def8be57595548058b9618f4fed4ceee7df73d2f3dc65f71",
+        "evidence/instrument.json": "7c4d4abfc474986df243ac3277f5f1baf6f4b0bdb6ee30d37769afabd65eef58",
+        "evidence/motion-dd-error.png": "da86d35b6170972256e7450091116752e9f270e0e7816a31c49e89b6ba11cf2e",
+        "evidence/motion-mah-error.png": "2ec8c5700a81a4534dbd6e28436bf316a52830dbeabdb44425e847fa3675d21e",
+        "evidence/motion-poker-error.png": "dec0c193b92a4369c242716bd61cb73b7064ed53314e7c803af58c290d80a2ac",
+        "evidence/motion.json": "c2360ba5fc956b5780de79a8e732dc5702ca18e1a5e326ce0a45bbc4dab98fd1",
+        "evidence/offline-upgrade-error.png": "ef465e78567ce5412183d5cccc40cea8f1f0ae9761d273b8a85d9de87b9f696a",
+        "evidence/offline.json": "c4809eb70db05d2aff62d8d4b359926243a9791cfd23f72ce10ef94f40c6cd7f"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-14-11-349Z-offline",
+      "head": "b43ec6d0a57c0f4dc58add401c53c3ed64e4c91a",
+      "html": "8ed7949863932290420fc5e34008af87026552b1fd38c72522b28febfcdb3d96",
+      "steps": [
+        {
+          "key": "build",
+          "status": "PASS"
+        },
+        {
+          "key": "offline",
+          "status": "PASS"
+        }
+      ],
+      "cases": {
+        "evidence/offline.json": {
+          "reload": "PASS",
+          "upgrade": "PASS"
+        }
+      },
+      "sha256": {
+        "build.log": "dbb92ea6ba3660ec848fd663ce187c82b02a7c34164d9fa578b265f7bfc6bea3",
+        "offline.log": "34f89b1de4321042b706af847a3325d7cd0eb8848afd1524848ee24e06186148",
+        "summary.json": "3839caebcdd1357ffa9c0841f31c36ed124c55f4e7e11150ae92fe73f3893c93",
+        "evidence/offline.json": "f14e3e772580a30bdce030966081b6d992b7c125f8d3cd1738be6f0b6747c1ca"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-14-26-172Z-offline",
+      "head": "c126350fddc673eb2ae949f7a488cb340991b217",
+      "html": "8ed7949863932290420fc5e34008af87026552b1fd38c72522b28febfcdb3d96",
+      "steps": [
+        {
+          "key": "build",
+          "status": "PASS"
+        },
+        {
+          "key": "offline",
+          "status": "PASS"
+        }
+      ],
+      "cases": {
+        "evidence/offline.json": {
+          "reload": "PASS",
+          "upgrade": "PASS"
+        }
+      },
+      "sha256": {
+        "build.log": "dbb92ea6ba3660ec848fd663ce187c82b02a7c34164d9fa578b265f7bfc6bea3",
+        "offline.log": "34f89b1de4321042b706af847a3325d7cd0eb8848afd1524848ee24e06186148",
+        "summary.json": "613e9158713ad637e91b5d6d1aa035828d0f67a9195138cfc438dd48d7d35afb",
+        "evidence/offline.json": "f14e3e772580a30bdce030966081b6d992b7c125f8d3cd1738be6f0b6747c1ca"
+      }
+    },
+    {
+      "dir": "2026-12-30T03-14-33-580Z-offline",
+      "head": "c126350fddc673eb2ae949f7a488cb340991b217",
+      "html": "8ed7949863932290420fc5e34008af87026552b1fd38c72522b28febfcdb3d96",
+      "steps": [
+        {
+          "key": "build",
+          "status": "PASS"
+        },
+        {
+          "key": "offline",
+          "status": "PASS"
+        }
+      ],
+      "cases": {
+        "evidence/offline.json": {
+          "reload": "PASS",
+          "upgrade": "PASS"
+        }
+      },
+      "sha256": {
+        "build.log": "dbb92ea6ba3660ec848fd663ce187c82b02a7c34164d9fa578b265f7bfc6bea3",
+        "offline.log": "34f89b1de4321042b706af847a3325d7cd0eb8848afd1524848ee24e06186148",
+        "summary.json": "e5f601bc22822e1338d23791cec5b98fa0c7d77d8b35faabd7fa0028df01525c",
+        "evidence/offline.json": "f14e3e772580a30bdce030966081b6d992b7c125f8d3cd1738be6f0b6747c1ca"
+      }
+    }
+  ]
+}

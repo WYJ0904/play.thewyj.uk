@@ -1,0 +1,101 @@
+/* These declarations concern the paper and ink, independent of UI theme. */
+.card.xj-card,
+.card.back,
+.piece .card.xj-card,
+.piece .card.back,
+.piece.raised .card.xj-card {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.42em;
+  flex-shrink: 0;
+  font-size: var(--c, min(8vw, 84px));
+  font-style: normal;
+  padding: 0;
+  border: none;
+  border-radius: .066em;
+  background: #fffefa var(--plate) center / 100% 100% no-repeat;
+  color: #101923;
+  box-shadow: inset 0 0 0 .009em #17253436, 0 .017em #b6bbc0, 0 .04em .063em #020c1845;
+  text-shadow: none;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.piece.pack .card.back {
+  box-shadow: 0 .03em #a8afb2, 0 .055em #fff, 0 .082em #a8afb2, 0 .12em .09em #020c1866;
+}
+.card.xj-card.red,
+.piece .card.xj-card.red,
+.piece.raised .card.xj-card.red {
+  color: #ca172e;
+}
+.piece .card.back::before { content: none; }
+.card.xj-card .xj-index {
+  display: block;
+  position: absolute;
+  inset: 0;
+  font: 700 1em/1 Arial, "Microsoft YaHei", sans-serif;
+  color: inherit;
+  text-align: center;
+}
+.card.xj-card .xj-index + .xj-index {
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+.card.xj-card .xj-index > :is(b, span, small) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 12%;
+  top: 2.2%;
+  height: 21%;
+  width: 28%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-size: .308em;
+  letter-spacing: 0;
+  color: inherit;
+  white-space: nowrap;
+  transform: translateX(-50%) scaleX(.75);
+}
+.card.xj-card.xj-ten .xj-index > :is(b, span) {
+  letter-spacing: -.055em;
+  padding-right: .055em;
+  transform: translateX(-50%) scaleX(.59);
+}
+.card.xj-card .xj-index > small {
+  top: 22%;
+  width: 17%;
+  height: 12%;
+  font-size: 0;
+  background: var(--suit) center / contain no-repeat;
+  transform: translateX(-50%);
+}
+.card.xj-card.xj-joker .xj-index > :is(b, span, small) {
+  width: 22%;
+  height: 16%;
+  font-size: .181em;
+  font-weight: 800;
+  transform: translateX(-50%);
+  background: none;
+}
+.card.xj-card.xj-joker .xj-index > small {top: 16%;}
+.card.xj-card.xj-joker {background-size: 85% 96%;}
+.piece.raised .card.xj-card,
+button.piece:focus-visible .card.xj-card {
+  outline: 2px solid #53b1ff;
+  box-shadow: 0 .036em #0064b7, 0 .09em .1em #0006;
+}
+@media (hover: hover) {
+  button.piece:enabled:hover .card.xj-card { outline: 2px solid #53b1ff; }
+}
+.piece[data-motion="p3"]:has(> .card)::after {
+  background: #e2e5e8;
+  border-radius: .02em;
+}
+
+/* Expanded into the offline stylesheet once, even with a 20-card hand. */
+DECK_PLATES

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.webm binary
+*.mp3 binary
+# Preserve upstream originals and the exact bytes embedded in the offline build.
+docs/p5-r1/DESIGN.md -text
+src/art/*.css -text whitespace=cr-at-eol
+src/art/deck/*.svg -text whitespace=cr-at-eol
+src/audio/*.json -text whitespace=cr-at-eol

@@ -1,0 +1,34 @@
+[
+  {
+    "game": "德州扑克",
+    "attempts": 100,
+    "passed": 100,
+    "failed": 0,
+    "maxSteps": 26,
+    "meanSteps": 14.2,
+    "ms": 530,
+    "errors": []
+  },
+  {
+    "game": "斗地主",
+    "attempts": 100,
+    "passed": 100,
+    "failed": 0,
+    "maxSteps": 50,
+    "meanSteps": 35.59,
+    "ms": 367,
+    "errors": []
+  },
+  {
+    "game": "立直麻将",
+    "attempts": 100,
+    "passed": 100,
+    "failed": 0,
+    "maxSteps": 79,
+    "meanSteps": 53.31,
+    "ms": 1529,
+    "wins": 85,
+    "draws": 15,
+    "errors": []
+  }
+]

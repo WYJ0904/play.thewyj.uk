@@ -1,0 +1,66 @@
+{
+  "game": "dd",
+  "node": "v24.18.1",
+  "cpu": "AMD Ryzen 9 6900HX with Radeon Graphics        ",
+  "samples": 336,
+  "hands": 1008,
+  "draws": 0,
+  "decisions": 37657,
+  "examples": 466,
+  "levelDiff": 70,
+  "styleDiff": 26,
+  "metrics": [
+    {
+      "difficulty": "easy",
+      "seats": [
+        336,
+        336,
+        336
+      ],
+      "plays": 1008,
+      "wins": 410,
+      "net": -308,
+      "count": 12535,
+      "p50": 0.0512,
+      "p95": 0.16,
+      "p99": 0.3339,
+      "max": 1.5091,
+      "over50": 0
+    },
+    {
+      "difficulty": "normal",
+      "seats": [
+        336,
+        336,
+        336
+      ],
+      "plays": 1008,
+      "wins": 443,
+      "net": 346,
+      "count": 12629,
+      "p50": 0.0515,
+      "p95": 0.1617,
+      "p99": 0.3683,
+      "max": 1.2249,
+      "over50": 0
+    },
+    {
+      "difficulty": "hard",
+      "seats": [
+        336,
+        336,
+        336
+      ],
+      "plays": 1008,
+      "wins": 412,
+      "net": -38,
+      "count": 12493,
+      "p50": 0.0717,
+      "p95": 0.2513,
+      "p99": 0.4517,
+      "max": 2.822,
+      "over50": 0
+    }
+  ],
+  "elapsedMs": 4421
+}

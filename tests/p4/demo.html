@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>闲局 · P4 练习桌</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 960px;
+      margin: auto;
+      font: 16px/1.65 system-ui;
+      color: #1c3934;
+      background: #f6f5ee;
+      padding: 3vw;
+    }
+    header,
+    nav,
+    section,
+    footer {
+      margin-bottom: 14px;
+    }
+    h1 {
+      font: bold 32px serif;
+      letter-spacing: 3px;
+      margin: 0 0 10px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 10px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: #fffefa;
+      border: 1px solid #c8d2c8;
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin: 3px;
+      min-height: 42px;
+    }
+    input {
+      width: 105px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #176551;
+    }
+    button.primary,
+    button[aria-pressed="true"] {
+      background: #175947;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    section {
+      padding: 18px;
+      background: #fffefa;
+      border: 1px solid #d8dfd5;
+      border-radius: 10px;
+    }
+    p {
+      margin: 7px 0;
+      overflow-wrap: anywhere;
+    }
+    #notice {
+      color: #784812;
+    }
+    footer,
+    small {
+      color: #54695d;
+    }
+    #status {
+      float: right;
+    }
+    #area:empty {
+      display: none;
+    }
+    .card {
+      font-weight: bold;
+      padding: 7px 9px;
+    }
+    input[type="range"] {
+      width: 80%;
+      vertical-align: middle;
+    }
+    button:focus-visible {
+      outline: 3px solid #ce8f38;
+    }
+  </style>
+  <header>
+    <small id="status"></small>
+    <h1>闲局 · 练习桌</h1>
+    <small
+      >P4 独立测试　/　本地算法对手　/　所有分数与筹码均无现实货币价值</small
+    >
+  </header>
+  <nav>
+    <select id="mode" aria-label="模式">
+      <option value="mah/east">日麻 · 东风</option>
+      <option value="mah/south">日麻 · 半庄</option>
+      <option value="poker/cash">德州 · 休闲</option>
+      <option value="poker/tournament">德州 · 锦标赛</option>
+      <option value="dd/bid">斗地主 · 叫分</option>
+      <option value="dd/rob">斗地主 · 叫抢</option>
+    </select>
+    <select id="seats" aria-label="德州人数">
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+      <option selected>6</option>
+    </select>
+    <select id="difficulty" aria-label="难度">
+      <option value="easy">简单</option>
+      <option value="normal" selected>普通</option>
+      <option value="hard">困难</option>
+    </select>
+    <select id="style" aria-label="打法">
+      <option value="safe">稳健</option>
+      <option value="balanced" selected>均衡</option>
+      <option value="attack">激进</option>
+    </select>
+    <br /><button id="start" class="primary">新开一桌</button
+    ><button id="load">恢复</button><button id="learn">新手教程</button
+    ><button id="stats">战绩与牌谱</button><button id="pause">停止计算</button>
+  </nav>
+  <p id="notice" role="status"></p>
+  <section id="area"></section>
+  <footer>
+    难度与打法在新开桌时生效。本人为 1 席。<button id="clear">
+      清除 P4 数据
+    </button>
+  </footer>
+  <script>
+    /* bundle */
+  </script>
+</html>

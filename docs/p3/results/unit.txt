@@ -1,0 +1,25 @@
+✔ mah — no skipped objects, final state, three speeds and duplicate protection (59.3595ms)
+✔ mah — cancel, speed, stale frame, refresh, switch and pause (6.6077ms)
+✔ mah — initial / event / final continuity and flips (4.3192ms)
+✔ poker — no skipped objects, final state, three speeds and duplicate protection (17.3769ms)
+✔ poker — cancel, speed, stale frame, refresh, switch and pause (3.6914ms)
+✔ poker — initial / event / final continuity and flips (1.7027ms)
+✔ dd — no skipped objects, final state, three speeds and duplicate protection (25.3347ms)
+✔ dd — cancel, speed, stale frame, refresh, switch and pause (3.5137ms)
+✔ dd — initial / event / final continuity and flips (3.337ms)
+✔ hidden getter never read, private steps and sounds omitted, immutable cursor (3.2848ms)
+✔ four directions, riichi sideways, concealed kan and declaration without invented supplement (3.9965ms)
+✔ burn / flop / turn / river stay anonymous until each half turn, disjoint awards (3.0102ms)
+✔ landlord rotates seats, takes three, sweeps after two passes and caps 20-card stagger (2.0751ms)
+✔ replay is silent and unrecognised restore cannot rewind a later checkpoint (2.9128ms)
+✔ mixer duck/release, mute, overlap cap, absent audio and unload (2.2917ms)
+✔ remaining tournament and betting steps use the same cursor and geometry (0.847ms)
+✔ one frame crossed per late tick leaves no stale sounds or callbacks after repeated interruption (23.7579ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.8379

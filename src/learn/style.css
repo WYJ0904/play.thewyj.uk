@@ -1,0 +1,411 @@
+/* One table, with a single instruction and a shared navigation strip. */
+.learn {
+  --l-inset: max(var(--notch), 3vw, (100vw - 1280px) / 2);
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: #102b43;
+  color: #fff;
+}
+.learn::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.11;
+  background: var(--cloth);
+  mix-blend-mode: soft-light;
+}
+.learn button:not(.l-face) {
+  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 16px;
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.learn button:not(.l-face):disabled {
+  opacity: 0.42;
+}
+.learn button:focus-visible {
+  outline: 3px solid #53b1ff;
+  outline-offset: -2px;
+}
+.learn .l-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  background: #000;
+  min-height: calc(52px + var(--status));
+  padding: var(--status) var(--l-inset) 0;
+  position: relative;
+  flex: none;
+}
+.learn .l-nav button {
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.learn .l-nav span:first-of-type {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.learn .l-nav .l-stage {
+  color: #ccc;
+}
+.learn .l-nav i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #53b1ff;
+}
+.learn .l-count {
+  margin-left: auto;
+  color: #ccc;
+  white-space: nowrap;
+}
+.learn .l-nav:not(:has(.l-count)) button:last-of-type {
+  margin-left: auto;
+}
+.learn [role="alert"] {
+  text-align: center;
+  background: #c81b3a;
+  color: #fff;
+}
+.learn .l-copy {
+  text-align: center;
+  padding: clamp(16px, 5.8vh, 72px) var(--l-inset) 0;
+  flex: none;
+}
+.learn .l-copy h1 {
+  color: white;
+  font-size: clamp(22px, 4.4vh, 44px);
+  margin: 0 auto;
+  line-height: 1.25;
+  font-weight: 300;
+  text-wrap: balance;
+}
+.learn .l-copy h1 span {
+  font-size: 0.58em;
+  font-weight: 500;
+  color: #9cd4ff;
+  margin-right: 16px;
+  vertical-align: 0.14em;
+}
+.learn .l-copy p {
+  font-size: clamp(16px, 2.5vh, 22px);
+  color: #fff;
+  line-height: 1.6;
+  max-width: 40em;
+  margin: 16px auto 0;
+  text-wrap: pretty;
+}
+.learn[data-result="wrong"] .l-copy p::before {
+  content: "再看一眼　";
+  font-weight: 600;
+  color: #ffbac6;
+}
+.learn[data-result="correct"] .l-copy p::before {
+  content: "✓　";
+  font-weight: 600;
+  color: #9cd4ff;
+}
+.learn .l-table {
+  margin: 0 var(--l-inset);
+  flex: 1;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--piece) * 0.24);
+  --c: var(--piece);
+  --t: var(--piece);
+}
+.learn .l-row {
+  text-align: center;
+}
+.learn .l-row[hidden],
+.learn .l-caption:empty {
+  display: none;
+}
+.learn .l-caption {
+  color: #e5eff8;
+  display: block;
+  font-size: 15px;
+  margin: 0 0 calc(var(--piece) * 0.29 + 2px);
+  line-height: 20px;
+}
+.learn .l-faces {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.learn .l-face {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  line-height: 1;
+  border-radius: 0;
+  flex: none;
+  width: var(--piece);
+  touch-action: manipulation;
+  opacity: 1;
+}
+.learn .l-face + .l-face {
+  margin-left: var(--space);
+}
+.learn .l-face + .l-face.l-gap {
+  margin-left: calc(var(--space) + var(--piece) * 0.24);
+}
+.learn .l-face > :is(.tile, .card) {
+  font-size: var(--piece);
+  pointer-events: none;
+}
+.learn .l-face::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 3px solid transparent;
+  border-radius: calc(var(--piece) * 0.08);
+  pointer-events: none;
+}
+.learn .l-face.l-guide::after {
+  border-color: #78cdff;
+}
+.learn [data-row="hand"] .l-face.l-guide:not([aria-pressed="true"])::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #78cdff;
+  border-bottom: 0;
+}
+.learn .l-face.l-picked,
+.learn .l-face[aria-pressed="true"] {
+  transform: translateY(-12%);
+}
+.learn .l-face.l-picked::after,
+.learn .l-face[aria-pressed="true"]::after {
+  border-color: #0070d1;
+}
+.learn .l-face.l-claimed {
+  margin-inline: calc(0.19 * var(--piece));
+  transform: rotate(90deg);
+}
+.learn .l-face.l-added {
+  margin-left: calc(-1.19 * var(--piece));
+  margin-right: calc(0.19 * var(--piece));
+  top: calc(-0.8 * var(--piece));
+  transform: rotate(90deg);
+}
+.learn .l-claimed:has(+ .l-added) {
+  top: calc(0.25 * var(--piece));
+}
+.learn .l-row:has(.l-added) .l-caption {
+  margin-bottom: calc(0.8 * var(--piece));
+}
+.learn .l-face:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  z-index: 2;
+}
+.learn .l-wagers {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: min(100%, 740px);
+  --chip-size: min(var(--piece), 14vw, 125px);
+  font-size: clamp(15px, 2.4vh, 20px);
+  color: #fff;
+}
+.learn .l-wagers > div {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+}
+.learn .l-clay {
+  display: grid;
+  place-items: center;
+  min-height: var(--chip-size);
+}
+.learn .l-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 16px var(--l-inset) calc(16px + var(--gesture));
+  gap: 8px;
+}
+.learn .l-controls > div {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.learn .l-controls button.l-primary {
+  background: var(--primary, #0070d1);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 3px;
+  min-width: 112px;
+  min-height: 48px;
+  padding: 10px 22px;
+}
+.learn .l-example {
+  color: var(--link, #0064b7);
+  margin-right: 16px;
+}
+.learn .l-controls [data-learn="option"]:not(.l-primary) {
+  background: var(--light);
+  min-width: 96px;
+}
+.learn .l-list {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  flex: 1;
+  overflow: auto;
+  padding: 0 max(var(--l-inset), (100% - 840px) / 2) 48px;
+}
+.learn .l-list h2 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+  font-weight: 400;
+}
+.learn .l-list button {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 0;
+  min-height: 48px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.learn .l-list button span {
+  width: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.learn .l-list button[aria-current],
+.learn .l-list b {
+  color: var(--link, #0064b7);
+}
+.learn .l-list b {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .learn .l-controls button:enabled:hover,
+  .learn .l-list button:enabled:hover {
+    background: var(--light);
+  }
+  .learn .l-controls button.l-primary:enabled:hover {
+    background: var(--pressed, #0064b7);
+  }
+  .learn .l-nav button:enabled:hover {
+    color: #53b1ff;
+  }
+  .learn .l-face:enabled:hover::after {
+    border-color: #53b1ff;
+  }
+}
+.learn .l-controls button.l-primary:enabled:active {
+  background: var(--active, #004d8d);
+}
+@media (max-height: 570px), (max-width: 750px) {
+  .learn .l-nav {
+    gap: 12px;
+    min-height: calc(44px + var(--status));
+    font-size: 15px;
+  }
+  .learn .l-copy {
+    padding-top: 10px;
+  }
+  .learn .l-copy h1 {
+    font-size: 22px;
+  }
+  .learn .l-copy h1 span {
+    font-size: 15px;
+    margin-right: 10px;
+  }
+  .learn .l-copy p {
+    font-size: 16px;
+    max-width: 54em;
+    margin-top: 5px;
+    line-height: 1.44;
+  }
+  .learn .l-controls {
+    padding-block: 5px calc(5px + var(--gesture));
+    gap: 2px;
+  }
+  .learn .l-controls > div {
+    gap: 4px;
+  }
+  .learn .l-controls button:not(.l-face) {
+    padding: 6px 10px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .learn .l-controls button.l-primary {
+    min-width: 88px;
+  }
+  .learn .l-controls [data-learn="option"]:not(.l-primary) {
+    min-width: 64px;
+  }
+  .learn .l-example {
+    margin-right: 4px;
+    font-size: 15px;
+  }
+  .learn .l-caption {
+    font-size: 13px;
+    line-height: 17px;
+  }
+  .learn .l-table {
+    min-height: 116px;
+  }
+}
+@media (max-width: 500px) {
+  .learn .l-nav .l-stage {
+    display: none;
+  }
+  .learn .l-copy {
+    padding-top: 24px;
+  }
+  .learn .l-copy p {
+    margin-top: 12px;
+  }
+  .learn .l-faces {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+  .learn .l-controls > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

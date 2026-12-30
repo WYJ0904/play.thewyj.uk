@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -168 240 336" preserveAspectRatio="none">
+  <defs>
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="24" height="24">
+      <rect width="24" height="24" fill="#0c3865"/>
+      <path fill="none" stroke="#72a2cb" stroke-width="1.45" d="M12 0L24 12L12 24L0 12Z M12 5L19 12L12 19L5 12Z"/>
+      <path d="M9 12l3 -4 3 4 -3 4Z" fill="#fbfafa"/>
+    </pattern>
+    <g id="petal" stroke="#e4f3fc" stroke-width="2.25" fill="none">
+      <path d="M0 -2C-38 -33 -1 -64 0 -29C1 -64 38 -33 0 -2Z" fill="#92c6e7"/>
+      <path d="M-8 -14C-51 -47 0 -55 0 -80C0 -55 51 -47 8 -14"/>
+      <path d="M-4 -17C-34 -48 0 -43 0 -67C0 -43 34 -48 4 -17"/>
+    </g>
+    <g id="knot" stroke="#dfeaf4" stroke-width="1.8" fill="none">
+      <path d="M-93 -140L93 -140V-117Q93 -97 73 -105Q61 -114 75 -118Q89 -122 85 -107L61 -82Q45 -66 65 -66L93 -91V-14L79 0 M-93 -116L-74 -133H75L93 -116"/>
+      <path d="M-80 -121H80 M-65 -114L0 -62L65 -114L0 -90Z"/>
+    </g>
+  </defs>
+  <rect x="-108" y="-156" width="216" height="312" rx="9" fill="#102c51"/>
+  <rect x="-101" y="-149" width="202" height="298" rx="5" fill="url(#weave)" stroke="#fff" stroke-width="2"/>
+  <path d="M0 -135L98 0L0 135L-98 0Z" fill="#0f3969" stroke="#ebf5ff" stroke-width="3"/>
+  <use href="#knot"/><use href="#knot" transform="rotate(180)"/>
+  <use href="#knot" transform="scale(-1 1)"/><use href="#knot" transform="scale(1 -1)"/>
+  <circle r="59" stroke="#dbefff" stroke-width="1.5" fill="#0a294c"/>
+  <circle r="53" fill="none" stroke="#b8d6ee" stroke-width="3" stroke-dasharray="2 3.2"/>
+  <use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+  <path d="M0 -15L15 0L0 15L-15 0Z" stroke="#fff" stroke-width="2" fill="#164d7a"/>
+</svg>

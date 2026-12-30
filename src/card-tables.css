@@ -1,0 +1,227 @@
+/* The edge, seam and contact shadow belong to the physical table. */
+.table:is(.poker, .dd) .stage {
+  background: #121314;
+}
+.table:is(.poker, .dd) .rail {
+  background: #292e35;
+  box-shadow:
+    inset 0 2px 2px #65707c, inset 0 -3px 3px #0e1014,
+    0 6px #05070a, 0 11px 18px #0007;
+}
+.table:is(.poker, .dd) .rail::before {
+  border: 1px dashed #aebacc63;
+  box-shadow: none;
+}
+.table:is(.poker, .dd) .rail::after {
+  box-shadow: inset 0 1px 2px #88919c, 0 1px 2px #090b0e;
+}
+.table:is(.poker, .dd) .inlay {
+  background: #104273;
+  box-shadow:
+    0 0 0 2px #080f18, 0 0 0 3px #6f7e8a,
+    inset 0 7px 22px #02172cbd, inset 0 -3px 16px #061d3aa1;
+}
+.table.dd .inlay { background: #153d57; }
+.table:is(.poker, .dd) .inlay::before {
+  border: 1px solid #ffffff40;
+}
+.table:is(.poker, .dd) .inlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cloth);
+  mix-blend-mode: soft-light;
+  opacity: .17;
+}
+.table.poker .trim { display: none; }
+.table.poker .piece.slot {
+  border: 1px solid #ffffff50;
+  background: #071d340f;
+  border-radius: 6%;
+}
+.table:is(.poker, .dd) .tag {
+  color: #fff;
+  text-shadow: none;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, 2.43cqh, 18px);
+  line-height: 1.22;
+}
+.table:is(.poker, .dd) :is(.pname, .ddname) {
+  padding: 1px 4px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.table:is(.poker, .dd) :is(.pname, .ddname).active {
+  background: #0064b7;
+  box-shadow: inset 0 -2px #85c7ff;
+}
+.table:is(.poker, .dd) .tag b { font-weight: 600; }
+.table:is(.poker, .dd) .tag em {
+  font: 700 1.08em/1.18 Arial, sans-serif;
+  color: #fff;
+}
+.table.poker .pname i {
+  color: #121314;
+  background: #fff;
+  font: 700 .92em/1.35 Arial, sans-serif;
+}
+.table.poker .pname span {
+  color: #eef6ff;
+  font-size: max(12px, .92em);
+}
+.table.poker .pname.axial {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+}
+.table.poker .pname.axial span {
+  position: static;
+  transform: none;
+}
+.table.poker .piece.muted { opacity: .78; }
+.table.poker .tag.street {
+  font-size: clamp(12px, 2.15cqh, 16px);
+  color: #e0edfc;
+  word-spacing: 0;
+  letter-spacing: 0;
+}
+.table.poker .tag.pool { font-size: clamp(15px, 3.16cqh, 24px); }
+.table.poker .tag.pool b {
+  position: absolute;
+  right: calc(100% + .45em);
+}
+.table.poker .tag.pool b::before {
+  font-size: max(12px, .8em);
+  font-weight: 400;
+  margin-right: .3em;
+}
+.table.poker .tag.bet b {
+  position: absolute;
+  right: calc(100% + .25em);
+  font-size: 1.08em;
+}
+.table.poker .tag.bet.west b {
+  right: auto;
+  left: calc(100% + .25em);
+}
+.table.poker .tag.stock {
+  filter: none;
+  line-height: 0;
+}
+.table.poker .arena {
+  --chip-size: clamp(19px, min(8.6cqh, 6.8cqw), 58px);
+}
+.chips.clay {
+  display: inline-block;
+  width: var(--chip-size, 42px);
+  height: var(--chip-size, 42px);
+  position: relative;
+  vertical-align: middle;
+  margin: 0;
+  padding: 0;
+  filter: drop-shadow(0 2px 1px #080d1970);
+}
+.chips.clay svg {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  bottom: 0;
+}
+.table.poker .pool .chips.clay { margin: 0; }
+.table.poker .piece.coin {
+  --chip-size: var(--unit);
+  font: 700 clamp(12px, 2.6cqh, 20px)/1.15 Arial, sans-serif;
+  color: white;
+  text-shadow: 0 1px 1px #000;
+}
+.table.poker .piece.coin .chips { display: block; }
+.table.poker .piece.coin b {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  padding: 1px 3px;
+  background: #121314e6;
+}
+.table.poker .piece.button {
+  background: #fff;
+  color: #121314;
+  box-shadow: 0 2px 0 #b8c1cc, 0 4px 3px #0005;
+}
+.table:is(.poker, .dd) .arena :is(.label, .announcement) {
+  background: #121314ed;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  text-shadow: none;
+  border-radius: 0;
+}
+.table:is(.dd, .poker) .arena .announcement {
+  top: 9%;
+  left: 23%;
+  padding: .22em .55em;
+  font-size: clamp(18px, 3.4cqh, 26px);
+}
+.table.dd .arena .announcement { top: 38%; left: 50%; }
+.table.dd .ddname strong {
+  color: #fff;
+  background: transparent;
+  font-size: inherit;
+  padding: 0;
+}
+.table.dd .ddname em { display: inline; }
+.table.dd .tag.free {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: clamp(15px, 3cqh, 24px);
+  letter-spacing: .04em;
+  color: #e2effd;
+}
+.table.dd .tag.combo { font-weight: 600; }
+.table.dd .arena .piece.raised .card {
+  outline: 2px solid #53b1ff;
+  box-shadow: 0 2px 0 2px #0070d1, 0 8px 8px #0004;
+}
+.table.dd .piece.raised::before {
+  content: "";
+  position: absolute;
+  height: 4px;
+  left: 2%;
+  right: 2%;
+  top: 0;
+  background: #0070d1;
+  z-index: 1;
+}
+.table.dd .piece.hand:not(.effect) {
+  transition: transform 105ms ease-out;
+}
+[data-motion="fast"] .table.dd .piece.hand:not(.effect) {
+  transition-duration: 48ms;
+}
+@media (hover: hover) {
+  .table.dd button.piece:enabled:hover .card { outline: 2px solid #53b1ff; }
+}
+@container (aspect-ratio < 1.5) {
+  .table:is(.dd, .poker) .rail {
+    width: min(99cqh, 170cqw);
+    aspect-ratio: var(--aspect);
+    transform: rotate(90deg);
+  }
+  .table.poker .tag.pname { font-size: clamp(12px, 3.2cqw, 15px); }
+  .table.poker .tag.stock { --chip-size: min(6.4cqw, 38px); }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .table.dd .tag.ddname { min-width: 0; }
+  .table.dd .ddname:not([data-seat="0"]) em { display: block; }
+  .table.poker .pname { padding-inline: 2px; }
+  .table.poker .pname b { margin-right: .05em; }
+  .table.poker .pname:not(.axial) em { display: inline; }
+  .table.poker .pname:not(.axial) span { top: 100%; }
+  .table.poker .tag.street { font-size: 12px; }
+}

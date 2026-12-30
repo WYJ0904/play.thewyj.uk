@@ -1,0 +1,93 @@
+name: Xianju V1
+on:
+  pull_request:
+  push:
+    branches: [main, "xianju/**"]
+    tags: ["v1.*"]
+  workflow_dispatch:
+    inputs:
+      extended:
+        description: Also run the 3 × 1000 simulation and 240-second rotation
+        type: boolean
+        default: false
+
+# Publication requires separate acceptance of the exact bytes and the preview.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      P5_SERIAL: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - name: Locked dependencies and Chromium
+        run: |
+          npm ci
+          ./node_modules/.bin/playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Build and check offline assets, licenses and cache integrity
+        run: |
+          npm run build
+          node qa/verify-release.js > evidence-build.json
+          cat evidence-build.json
+      - name: P2, P3, P4, integration and P5-R1
+        run: |
+          node --test --test-concurrency=1 --test-reporter=tap \
+            tests/rules.js tests/tables.js tests/p2.js tests/p3/unit.js \
+            tests/p4/core.js tests/p4/ranks.js tests/p4/tournament.js \
+            tests/integration/facts.js tests/integration/runner.js \
+            tests/integration/timeline.js tests/integration/history.js \
+            tests/r1/mah.js tests/r1/cards.js tests/r1/audio.js tests/r1/playback.js \
+            tests/integration/offline.js | tee baseline.tap
+          grep -Ex '# tests [0-9]+' baseline.tap
+          test "$(awk '/^# pass / {print $3}' baseline.tap)" -ge 139
+          for key in cancelled fail skipped todo; do grep -Fx "# $key 0" baseline.tap; done
+        shell: bash
+      - name: Both 300-game smoke suites
+        run: |
+          node card-table-handoff/tests/smoke.js
+          node tests/smoke.js
+      - name: Browser, touch, lessons, IndexedDB recovery and offline restart
+        run: |
+          node --test tests/r1/lessons.js
+          node tests/layout.js
+          node tests/interaction.js
+          node tests/browser.js
+          node tests/p4/build.js
+          node tests/p4/browser.js
+          mv dist/p4.html "$RUNNER_TEMP/p4.html"
+      - name: Extended simulation and rotation
+        if: github.event_name == 'workflow_dispatch' && inputs.extended
+        env:
+          HANDS: "1000"
+          SOAK_MS: "240000"
+        run: |
+          npm run sim
+          npm run soak
+      - name: Verify that tested files match a clean rebuild
+        run: |
+          node qa/verify-release.js > tested.json
+          cmp evidence-build.json tested.json
+          mv dist "$RUNNER_TEMP/tested"
+          npm run build
+          node qa/verify-release.js > rebuilt.json
+          cmp evidence-build.json rebuilt.json
+          diff -qr "$RUNNER_TEMP/tested" dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: xianju-${{ github.sha }}
+          path: |
+            dist/
+            evidence-build.json
+            baseline.tap
+          retention-days: 7
+          if-no-files-found: error

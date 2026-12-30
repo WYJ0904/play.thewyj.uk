@@ -1,0 +1,291 @@
+/* One camera, square rail. Depth and light belong only to physical pieces. */
+.table.mah .stage {
+  background: #121314;
+  color: white;
+}
+.table.mah .rail {
+  --rim: calc(var(--plane) * 0.023);
+  background: #292e34;
+  border-radius: 1.1%;
+  box-shadow:
+    inset 0 1px 1px #89919b,
+    inset 0 -2px 1px #1c1f24,
+    0 3px 0 #0d0f12;
+}
+.table.mah .rail::before {
+  border-color: #18191d;
+  box-shadow: 0 1px #8d97a249;
+}
+.table.mah .rail::after {
+  border-radius: 0.55%;
+  box-shadow: inset 0 0 0 1px #08090b;
+}
+.table.mah .inlay {
+  background: #14486d;
+  border-radius: 0.38%;
+  box-shadow:
+    0 0 0 1px #080c11,
+    0 0 0 2px #66737f,
+    inset 0 4px 9px #09152299;
+}
+.table.mah .inlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cloth);
+  background-size: 176px;
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+.table.mah .stage::before {
+  /* A physical near-side rack supports the enlarged playable row. */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--plane) * 0.338);
+  transform: translateX(-50%);
+  width: min(calc(100% - 2 * var(--notch)), calc(var(--plane) * 1.64));
+  height: calc(var(--plane) * 0.165);
+  background: #202932;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px #566473,
+    inset 0 -2px #35404a,
+    0 2px #080c10;
+  pointer-events: none;
+}
+.table.mah .rail {
+  z-index: -1;
+}
+.table.mah .inlay::before {
+  inset: 11.8% 15.4% 19.4%;
+  border-radius: 0.5%;
+  border-color: #081d2c88;
+  box-shadow: 0 1px #9eb6d044;
+}
+.table.mah .trim {
+  inset: 0.45%;
+}
+.table.mah .trim i {
+  background: #0c1016;
+  box-shadow: 0 1px #858d98;
+  border-radius: 1px;
+}
+.table.mah .trim i:nth-child(1) {
+  top: 0.22%;
+}
+.table.mah .trim i:nth-child(2) {
+  right: -8.34%;
+}
+.table.mah .trim i:nth-child(3) {
+  bottom: 0.22%;
+}
+.table.mah .trim i:nth-child(4) {
+  left: -8.34%;
+}
+
+/* Compact center unit, with markers facing the viewer even on side seats. */
+.mah .dial {
+  font-size: calc(0.184 * var(--unit));
+  color: #fff;
+  background: #161a20;
+  border-radius: 4%;
+  border: 1px solid #090d12;
+  box-shadow:
+    inset 0 0 0 1px #4c5b68,
+    0 1px 2px #051523;
+}
+.mah .wind-center {
+  border-radius: 0;
+  border: 0;
+  gap: 0.15em;
+  padding: 0;
+  background: none;
+}
+.mah .wind-center b {
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mah .wind-center em {
+  font:
+    600 1.16em/1 system-ui,
+    sans-serif;
+  color: #53b1ff;
+}
+.mah .wind {
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #b9c4ca;
+}
+.mah .wind1,
+.mah .wind3 {
+  transform: translate(-50%, -50%);
+}
+.mah .wind1 {
+  left: 89%;
+}
+.mah .wind3 {
+  left: 11%;
+}
+.mah .wind.active {
+  color: #fff;
+  background: #0070d1;
+  font-weight: 600;
+  outline: 0.12em solid #0070d1;
+  text-shadow: none;
+}
+.mah .wind.active::after {
+  content: none;
+}
+
+/* The readouts share a flat baseline with the console, never with the cards. */
+.table.mah .mah-scores,
+.table.mah .mah-indicators {
+  font-size: clamp(12px, calc(var(--unit) * 0.096), 19px);
+  color: #ccc;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.mah .mah-scores > div {
+  display: grid;
+  grid-template-columns: 1.58em auto 1fr;
+  align-items: center;
+  padding-block: 0.65em;
+  gap: 0.2em;
+}
+.mah .mah-scores.side > div + div {
+  border-top: 1px solid #ffffff21;
+}
+.mah .mah-scores strong {
+  text-align: right;
+  font-weight: 500;
+  color: white;
+  font-size: 1.1em;
+}
+.mah .mah-scores b {
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.48;
+}
+.mah .mah-scores .current b {
+  color: white;
+  background: #0070d1;
+}
+.mah .mah-scores .current strong {
+  color: #53b1ff;
+}
+.mah .mah-indicators.side {
+  gap: 1.2em;
+  text-align: right;
+}
+.mah .mah-dora > div {
+  display: flex;
+  justify-content: end;
+  gap: calc(var(--t) * 0.075);
+  --t: calc(var(--unit) * 0.18);
+  margin-top: 0.6em;
+}
+.mah .mah-counter {
+  display: grid;
+  grid-template-columns: auto 1.8em;
+  justify-content: end;
+  align-items: center;
+  row-gap: 0.55em;
+}
+.mah .mah-counter strong {
+  font-size: 1.16em;
+  color: white;
+  font-weight: 500;
+}
+.table.mah .mah-scores.strip,
+.table.mah .mah-indicators.strip {
+  font-size: clamp(11px, calc(var(--unit) * 0.036), 19px);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 2%;
+}
+.mah .mah-scores.strip {
+  grid-template-columns: repeat(4, 1fr);
+}
+.mah .mah-scores.strip > div {
+  grid-template-columns: 1.55em auto;
+  justify-content: center;
+  padding: 0;
+}
+.mah .mah-scores.strip strong {
+  grid-column: span 2;
+  text-align: center;
+}
+.mah .mah-indicators.strip {
+  grid-template-columns: auto auto;
+}
+.mah .strip .mah-counter {
+  column-gap: 0.7em;
+}
+.mah .strip .mah-dora {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.mah .strip .mah-dora > div {
+  --t: calc(var(--unit) * 0.09);
+  margin-top: 0;
+}
+
+.table.mah .piece.ready::before {
+  background: #53b1ff;
+  outline: 1px solid #00213d;
+  top: -0.08em;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(4px, calc(var(--unit) * 0.13), 8px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.table.mah .piece.raised .tile,
+.table.mah .piece.hand:focus-visible .tile {
+  outline: 2px solid #53b1ff;
+  background: var(--surface, #fff);
+  box-shadow:
+    0 0.13em #d6cebc,
+    0 0.17em #b26c18,
+    0 0.22em 0.1em #07101e66;
+}
+.table.mah .piece.hand:focus-visible {
+  outline: 0;
+}
+@media (hover: hover) {
+  .table.mah button.piece:enabled:hover .tile {
+    outline: 2px solid #53b1ff;
+  }
+}
+.table.mah .wall.dora .tile,
+.table.mah .piece.recent .tile {
+  outline: max(1px, calc(var(--unit) * 0.06)) solid #53b1ff;
+  outline-offset: 0;
+  box-shadow: 0 0.11em #aca599;
+}
+.table.mah .piece.stick {
+  border-radius: 1px;
+  box-shadow: 0 1px #918a7c;
+}
+.table.mah .piece.stick.effect {
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 1px 1px #000;
+}
+.table.mah .arena .label,
+.table.mah .arena .announcement {
+  background: #121314;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-weight: 500;
+  text-shadow: none;
+}

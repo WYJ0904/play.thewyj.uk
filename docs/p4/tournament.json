@@ -1,0 +1,428 @@
+{
+  "version": "159.0.8154.6",
+  "seed": 325,
+  "checkpoint": 77,
+  "events": [
+    {
+      "hand": 1,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 1,
+        "bb": 2,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        990,
+        995,
+        1015,
+        1000,
+        1000,
+        1000
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 2,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 2,
+        "bb": 3,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        990,
+        995,
+        1025,
+        990,
+        1000,
+        1000
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 3,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 3,
+        "bb": 4,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        990,
+        995,
+        1025,
+        969,
+        1021,
+        1000
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 4,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 4,
+        "bb": 5,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        990,
+        995,
+        1025,
+        0,
+        1506,
+        1484
+      ],
+      "out": [
+        {
+          "seat": 3,
+          "place": 6
+        }
+      ],
+      "champion": null
+    },
+    {
+      "hand": 5,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 5,
+        "bb": 0,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        1011,
+        995,
+        1025,
+        0,
+        1506,
+        1463
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 6,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 0,
+        "bb": 1,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        1006,
+        942,
+        1025,
+        0,
+        1564,
+        1463
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 7,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 1,
+        "bb": 2,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        0,
+        0,
+        2973,
+        0,
+        1564,
+        1463
+      ],
+      "out": [
+        {
+          "seat": 0,
+          "place": 4
+        },
+        {
+          "seat": 1,
+          "place": 5
+        }
+      ],
+      "champion": null
+    },
+    {
+      "hand": 8,
+      "blinds": {
+        "level": 1,
+        "small": 5,
+        "big": 10,
+        "sb": 4,
+        "bb": 5,
+        "paidSmall": 5,
+        "paidBig": 10
+      },
+      "stacks": [
+        0,
+        0,
+        2973,
+        0,
+        1472,
+        1555
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 9,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 5,
+        "bb": 2,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        2953,
+        0,
+        1502,
+        1545
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 10,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 2,
+        "bb": 4,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        2943,
+        0,
+        1560,
+        1497
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 11,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 4,
+        "bb": 5,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        2923,
+        0,
+        1550,
+        1527
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 12,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 5,
+        "bb": 2,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        2903,
+        0,
+        1550,
+        1547
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 13,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 2,
+        "bb": 4,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        2945,
+        0,
+        1508,
+        1547
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 14,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 4,
+        "bb": 5,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        4502,
+        0,
+        1498,
+        0
+      ],
+      "out": [
+        {
+          "seat": 5,
+          "place": 3
+        }
+      ],
+      "champion": null
+    },
+    {
+      "hand": 15,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 4,
+        "bb": 2,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        4317,
+        0,
+        1683,
+        0
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 16,
+      "blinds": {
+        "level": 2,
+        "small": 10,
+        "big": 20,
+        "sb": 2,
+        "bb": 4,
+        "paidSmall": 10,
+        "paidBig": 20
+      },
+      "stacks": [
+        0,
+        0,
+        4359,
+        0,
+        1641,
+        0
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 17,
+      "blinds": {
+        "level": 3,
+        "small": 15,
+        "big": 30,
+        "sb": 4,
+        "bb": 2,
+        "paidSmall": 15,
+        "paidBig": 30
+      },
+      "stacks": [
+        0,
+        0,
+        4389,
+        0,
+        1611,
+        0
+      ],
+      "out": [],
+      "champion": null
+    },
+    {
+      "hand": 18,
+      "blinds": {
+        "level": 3,
+        "small": 15,
+        "big": 30,
+        "sb": 2,
+        "bb": 4,
+        "paidSmall": 15,
+        "paidBig": 30
+      },
+      "stacks": [
+        0,
+        0,
+        6000,
+        0,
+        0,
+        0
+      ],
+      "out": [
+        {
+          "seat": 4,
+          "place": 2
+        }
+      ],
+      "champion": 2
+    }
+  ],
+  "records": 8
+}
