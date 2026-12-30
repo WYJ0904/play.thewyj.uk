@@ -143,10 +143,13 @@ function mux(stem, mix, raw, offset, count) {
     "2",
     "-i",
     raw,
-    "-itsoffset",
-    String(offset),
     "-i",
     mix,
+    // WebM packet timestamps can jump while the Web Audio sample clock
+    // runs continuously. Preserve every sample at its native rate and align
+    // the first with its observed offset. No stretching, trimming or padding.
+    "-af",
+    "asetpts=N/SR/TB+" + offset.toFixed(9) + "/TB",
     "-vf",
     "format=yuv420p",
     "-c:v",
@@ -288,11 +291,17 @@ async function watch(page) {
             );
         }
         const streams = mux(stem, mix, raw, offset, count);
+        const audioClockError = Math.abs(+streams[1].duration - audioDuration);
+        assert.ok(
+          audioClockError < 0.2,
+          "Captured samples differ from AudioContext by more than 200 ms",
+        );
         const stats = {
           origin,
           began,
           end,
           audioDuration,
+          audioClockError,
           offset,
           maxCueSkew,
           received,
